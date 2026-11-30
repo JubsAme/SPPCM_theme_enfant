@@ -22,21 +22,24 @@ get_header();
                 <ul>
                     <?php while ($the_query->have_posts()) : $the_query->the_post(); ?>
                         <li>
-                            <a class="btn-infolettres titre" href=" <?php the_permalink(); ?> ">
+                            <a class="btn-infolettres titre" href=" #<?php the_title(); ?> ">
                                 <?php echo get_field('titre'); ?>
                             </a>
-                            <a class="btn-infolettres label" href=" <?php the_permalink(); ?> ">
+                            <a class="btn-infolettres label" href=" <?php the_title(); ?> ">
                                 <?php echo get_field('label'); ?>
                             </a>
                         </li>
                     <?php endwhile; ?>
                 </ul>
             </div>
-            <?php while ($the_query->have_posts()) : $the_query->the_post(); ?>
-                <div class="contenu">
-                    <?php echo the_content(); ?>
-                </div>
-            <?php endwhile; ?>
+            <div class="contenu">
+                <?php while ($the_query->have_posts()) : $the_query->the_post(); ?>
+
+                    <div id="<?= the_title(); ?>">
+                        <?php echo the_content(); ?>
+                    </div>
+                <?php endwhile; ?>
+            </div>
         <?php endif;
 
         wp_reset_query();
