@@ -190,7 +190,11 @@ sont utilisées dans tout le site web. */
 .imgC3 {
     background-image: url('../images/n_TR4_o22WBG1o.jpg');
     grid-area: imgC3;
-    height: 1600px;
+    height: 400px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    /* background-position-y: -200px; */
 }
 .lien-collection {
     display: flex;
@@ -346,7 +350,7 @@ a {
         grid-template-rows: 9em 9em 9em 9em;
         grid-template-columns: repeat(12, 1fr);
         grid-template-areas: 
-        "mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle . . . . ."
+        "mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle MainTitle . . . ."
         "p1 p1 p1 p1 p1 p1 p1 p1 p1 p1 p1 p1"
         "p2 p2 p2 p2 p2 p2 p2 p2 p2 p2 p2 p2"
         "p3 p3 p3 . . . . . . . . ."
