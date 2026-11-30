@@ -47,6 +47,18 @@ if (('front-page')) {
         )
     );
 }
+// CSS du template texte
+if (('template-textes')) {
+
+    wp_enqueue_style(
+        'underscores-child-template-textes',
+        get_stylesheet_directory_uri() . '/css/template-textes.css',
+        array('underscores-child-main'),
+        filemtime(
+            get_stylesheet_directory() . '/css/template-textes.css'
+        )
+    );
+}
 add_action('wp_enqueue_scripts', 'underscores_child_assets');
 
 
@@ -72,7 +84,7 @@ function underscores_child_scripts()
         '1.0.0'
     );
     wp_enqueue_script(
-    'underscores-child-header-js',
+    'underscores-child-header',
     get_stylesheet_directory_uri() . '/js/header.js',
     array(),
     '1.0.0',
