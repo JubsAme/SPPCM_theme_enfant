@@ -1,5 +1,5 @@
 @charset "UTF-8";
-
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
 * {
     padding: 0;
     margin: 0;
@@ -16,15 +16,10 @@ html {
     padding: 0;
     margin: 0;
 }
-.site {
-    padding: 0;
-    margin: 0;
-}
 .site-main {
     padding: 0;
     margin: 0;
 }
-@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
 /**
  * main.scss — Point d'entrée principal de la compilation Sass.
  *
@@ -72,10 +67,11 @@ sont utilisées dans tout le site web. */
     text-decoration-thickness: 3px;
 }
 .text-button {
-    font-size: var(--button-text-size-desktop);
+    font-size: var(--button-text-size-mobile);
     font-weight: bold;
     margin: 0;
     padding: 0;
+    text-wrap: nowrap;
 }
 
 /* PAGE D'ACCUEIL */
@@ -103,7 +99,7 @@ sont utilisées dans tout le site web. */
     padding-left: 20px;
     padding-right: 20px;
     width: 100%;
-    grid-template-rows: 8em 8em 8em 8em;
+    /*grid-template-rows: 9em 9em 9em 9em;*/
     grid-template-columns: repeat(4, 1fr);
     grid-template-areas: 
     "mainTitle mainTitle mainTitle ."
@@ -158,17 +154,75 @@ sont utilisées dans tout le site web. */
     border-radius: 20px 0px 20px 0px;
 }
 .main-bigActualiteImage {
-    background-color: black;
+    background-color: var(--background-color);
     grid-area: bigActualiteImage;
     height: fit-content;
     border-radius: 20px 0px 20px 0px;
+    overflow: hidden;
+    width: 100%;
+    min-width: 0;
+}
+.carousel-actualites {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.carousel-piste {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+/*NAVIGATION DU CARROUSEL*/
+
+.carousel-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+}
+
+/*PASTILLES*/
+
+.carousel-pastille {
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #999999;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+/*PASTILLE ACTIVE*/
+
+.carousel-pastille.active {
+    background-color: var(--brand-color);
+    transform: scale(1.2);
+}
+
+/*SURVOL*/
+
+.carousel-pastille:hover {
+    background-color: var(--brand-color-contrast);
 }
 .main-actualitelinks {
     grid-area: actualitelinks;
 
 }
 .container2 {
-    padding-top: 50px;
+        padding-top: 50px;
     display: grid;
     gap: 20px 20px;
     padding-left: 20px;
@@ -190,7 +244,10 @@ sont utilisées dans tout le site web. */
 .imgC3 {
     background-image: url('../images/n_TR4_o22WBG1o.jpg');
     grid-area: imgC3;
-    height: 1600px;
+    height: 400px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
 }
 .lien-collection {
     display: flex;
@@ -213,7 +270,7 @@ sont utilisées dans tout le site web. */
     ;
 }
 .container4 {
-    padding-top: 50px;
+   padding-top: 50px;
     display: grid;
     padding-left: 20px;
     padding-right: 20px;
@@ -238,6 +295,7 @@ sont utilisées dans tout le site web. */
     padding: 30px;
     background-color: var(--brand-color);
     border-radius: 20px 0px 20px 0px;
+    height: 5em;
 }
 .div-texte-front-page {
     /* background-image: url("B_vG6wHs-8N2ok.jpg"); */
@@ -261,6 +319,14 @@ a {
     font-weight: var(--links-weight);
 }
 @media (min-width: 768px) {
+    .imgC3 {
+    background-image: url('../images/n_TR4_o22WBG1o.jpg');
+    grid-area: imgC3;
+    height: 800px;
+    }
+    .text-button{
+        font-size: var(--button-text-size-tablet);
+    }
     .container {
         padding-top: 50px;
         padding-left: 20px;
@@ -275,7 +341,7 @@ a {
         "p2 p2 p2 p2 p2 p2 p2 p2"
         "p3 p3 p3 p3 . . . ."
         ;
-        height: 60em;
+        height: 70em;
         background-image: url('../images/dom.png');
         background-repeat: no-repeat;
         background-size: contain;
@@ -284,7 +350,6 @@ a {
     .container2 {
         padding-top: 50px;
         display: grid;
-        columns: 12;
         justify-content: space-between;
         gap: 20px 20px;
         grid-template-columns: repeat(8, 1fr);
@@ -305,12 +370,11 @@ a {
         display: grid;
         padding-left: 20px;
         padding-right: 20px;
-        columns: 12;
         justify-content: space-between;
         gap: 20px 20px;
         grid-template-columns: repeat(8, 1fr);
         grid-template-areas: 
-        "mainTitle mainTitle mainTitle mainTitle . . . ."
+        "mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle . ."
         "imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3"
         "p1 p1 p1 p1 . p3 p3 p3"
         ;
@@ -320,45 +384,62 @@ a {
         display: grid;
         padding-left: 20px;
         padding-right: 20px;
-        columns: 12;
         justify-content: space-between;
         gap: 20px 20px;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-template-columns: repeat(8, minmax(0, 1fr));
         grid-template-areas: 
-        "mainTitle mainTitle mainTitle mainTitle . . . ."
+        "mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle"
         "p1 p1 p1 p1 p1 p1 p1 ."
         "p2 p2 p2 p2 . . . ."
     
         ;
     }
 }
-@media (min-device-width: 1024px) {
+@media (min-width: 1024px) {
+    /* header{}*/
+        .carousel-image {
+        height: 500px;
+    }
+
+    .carousel-contenu h2 {
+        font-size: var(--subtitle-size-desktop);
+    }
+
+    .carousel-contenu p {
+        font-size: var(--p-size-desktop);
+    }
     .lien-collection {
-        display: flex;
-        flex-direction: row-reverse;
+    flex-direction: row-reverse;
+    }
+    .imgC3 {
+    background-image: url('../images/n_TR4_o22WBG1o.jpg');
+    grid-area: imgC3;
+    height: 1600px;
+    }
+    .text-button{
+        font-size: var(--button-text-size-desktop);
     }
     .container {
         padding-top: 50px;
         padding-left: 20px;
         padding-right: 20px;
         display: grid;
-        columns: 12;
-        grid-template-rows: 9em 9em 9em 9em;
+        grid-template-rows: 9em 9em 9em 12em;
         grid-template-columns: repeat(12, 1fr);
         grid-template-areas: 
-        "mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle . . . . ."
+        "mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle . . . ."
         "p1 p1 p1 p1 p1 p1 p1 p1 p1 p1 p1 p1"
         "p2 p2 p2 p2 p2 p2 p2 p2 p2 p2 p2 p2"
-        "p3 p3 p3 . . . . . . . . ."
+        "p3 p3 p3 p3 p3 . . . . . . ."
         ;
-        height: 100em;
+        height: 90em;
         background-image: url('../images/dom.png');
         background-repeat: no-repeat;
         background-size: contain;
         background-position: bottom;
     }
     .container2 {
-        padding-top: 50px;
+    padding-top: 50px;
         display: grid;
         columns: 12;
         justify-content: space-between;
@@ -388,7 +469,7 @@ a {
         grid-template-areas: 
         ". mainTitle mainTitle mainTitle mainTitle mainTitle . . . . . ."
         ". imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 ."
-        ". p1 p1 p1 p1 p1 . . p3 p3 p3 ."
+        ". p1 p1 p1 p1 p1 . p3 p3 p3 p3 ."
         ;
     }
     .container4 {
@@ -401,10 +482,10 @@ a {
         gap: 20px 20px;
         grid-template-columns: repeat(12, minmax(0, 1fr));
         grid-template-areas: 
-        ". mainTitle mainTitle mainTitle mainTitle . . . . . . ."
+        ". mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle . . . ."
         ". p1 p1 p1 p1 p1 . . . . . ."
         ". p2 p2 p2 p2 . . . . . . ."
     
         ;
     }
-}
+    }
