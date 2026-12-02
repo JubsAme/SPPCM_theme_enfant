@@ -48,11 +48,44 @@ html {
 /* Couleurs globales - Les variables de couleurs suivantes
 sont utilisées dans tout le site web. */
 
-.main-title-regie-interne {
-    grid-area: mainTitle;
+.main-title-regie {
+    grid-area: mainTitleRegie;
     margin: 0;
     padding: 0;
     color: blueviolet;
+}
+.main-title-finances {
+    grid-area: mainTitleFinances;
+    margin: 0;
+    padding: 0;
+    color: green;
+}
+
+.liste-documents-regie{
+    margin: 0;
+    padding: 0;
+    grid-area: documentsRegie;
+}
+.documents-pdf-finances {
+    margin: 0;
+    padding: 0;
+    grid-area: documentsPDFFinances;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+.liste-documents-finances{
+    margin: 0;
+    padding: 0;
+    grid-area: documentsFinances;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+.meow {
+    margin: 0;
+    padding: 0;
+    background-color: black;
 }
 @media (min-width: 768px) {
 }
@@ -66,7 +99,10 @@ sont utilisées dans tout le site web. */
         /*grid-template-rows: 9em 9em 9em 9em;*/
         grid-template-columns: repeat(12, 1fr);
         grid-template-areas: 
-        ". mainTitle mainTitle mainTitle . . . . . . . ."
+        ". mainTitleRegie mainTitleRegie mainTitleRegie mainTitleRegie mainTitleRegie . . . . . ."
+        ". mainTitleFinances mainTitleFinances mainTitleFinances mainTitleFinances . . . . . . ."
+        ". documentsPDFFinances documentsFinances documentsFinances documentsFinances documentsFinances documentsFinances documentsFinances documentsFinances . . ."
+
         ;
     }
 }
