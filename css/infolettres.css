@@ -3,7 +3,7 @@
   padding-left: 20px;
   padding-right: 20px;
   display: grid;
-  columns: 4;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
   gap: 20px 20px;
 }
 
@@ -30,6 +30,15 @@ ul li {
   justify-content: center;
   margin-bottom: 20px;
   text-decoration: none;
+}
+
+.btn-infolettres:hover {
+  color: var(--text-color-contrast);
+}
+
+li:hover .btn-infolettres {
+  background-color: var(--brand-color-contrast);
+  color: var(--text-color-contrast);
 }
 
 .btn-infolettres:visited {
@@ -77,10 +86,10 @@ ul li {
 
 @media (min-width: 576px) {
   .container {
-    columns: 8;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
   }
   .wrapper {
-    grid-column: 1 / 5;
+    grid-column: 1 / 4;
   }
 
   .contenu {
