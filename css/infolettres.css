@@ -123,7 +123,11 @@ li:hover .btn-infolettres {
     grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
   }
 
+  .wrapper {
+    grid-column: 2/5;
+  }
+
   .contenu {
-    grid-column: 4 / 13;
+    grid-column: 6 / 12;
   }
 }
