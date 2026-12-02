@@ -59,6 +59,18 @@ if (('template-textes')) {
         )
     );
 }
+// CSS du convention collective
+if (('convention-collective')) {
+
+    wp_enqueue_style(
+        'underscores-child-convention-collective',
+        get_stylesheet_directory_uri() . '/css/convention-collective.css',
+        array('underscores-child-main'),
+        filemtime(
+            get_stylesheet_directory() . '/css/convention-collective.css'
+        )
+    );
+}
 add_action('wp_enqueue_scripts', 'underscores_child_assets');
 
 
