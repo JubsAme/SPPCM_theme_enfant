@@ -3,6 +3,9 @@
     --header-font: "Jost", sans-serif;
     --header-font-mono: "Space Mono", monospace;
     --header-breakpoint: 64em;
+
+    /* Marge gauche du logo = espace libre au-dessus/au-dessous du logo dans la barre */
+    --header-gutter: calc((var(--header-height-mobile, 77px) - var(--logo-height-mobile, 65px)) / 2);
 }
 
 /* ---------- Barre (logo + hamburger) ---------- */
@@ -57,6 +60,7 @@
     display: flex;
     align-items: center;
     min-width: 0;
+    padding-left: var(--header-gutter);
 }
 
 .site-header .custom-logo-link {
@@ -222,13 +226,28 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0;
     border: 0;
     background: none;
     color: var(--text-color, #2C3336);
     cursor: pointer;
+}
+
+/* Mobile/tablette : le terme d'un élément à sous-menu agit comme le « + » */
+.site-header .main-navigation .menu-item-has-children > a {
+    cursor: pointer;
+}
+
+/* Lien « Voir … » ajouté en tête du sous-menu (accès à la page du parent) */
+.site-header .main-navigation .sub-menu .submenu-overview a::before {
+    content: "";
+}
+.site-header .main-navigation .sub-menu .submenu-overview a {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
 }
 
 .submenu-toggle__icon {
@@ -285,6 +304,10 @@
 /* ---------- Tablette : un peu plus d'air ---------- */
 
 @media (min-width: 48em) {
+    :root {
+        --header-gutter: calc((var(--header-height-tablette, 100px) - var(--logo-height-tablet, 84px)) / 2);
+    }
+
     .site-header__bar {
         min-height: var(--header-height-tablette, 100px);
         padding-right: 2rem;
@@ -306,6 +329,10 @@
 /* ---------- Ordinateur : barre grise + menu horizontal ---------- */
 
 @media (min-width: 64em) {
+    :root {
+        --header-gutter: calc((var(--header-height-desktop, 119px) - var(--logo-height-desktop, 93px)) / 2);
+    }
+
     .site-header {
         display: flex;
         align-items: center;
@@ -324,17 +351,35 @@
         max-height: var(--logo-height-desktop, 93px);
     }
 
-    .site-header .menu-toggle,
-    .site-header .search-form {
+    .site-header .menu-toggle {
         display: none;
     }
 
+    /* Menu + recherche côte à côte : la recherche passe à droite du menu */
     .site-menu-panel,
     .site-header.is-open .site-menu-panel {
-        display: block;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
         position: static;
         padding: 0;
         background: none;
+    }
+
+    .site-header .search-form {
+        order: 2;
+        flex: 0 0 auto;
+        width: clamp(10rem, 16vw, 14rem);
+        margin-bottom: 0;
+    }
+
+    /* Le lien du parent reste cliquable sur ordinateur : pas de lien « Voir … » */
+    .site-header .main-navigation .submenu-overview {
+        display: none;
+    }
+
+    .site-header .main-navigation .menu-item-has-children > a {
+        cursor: pointer;
     }
 
     .site-header .main-navigation #primary-menu {

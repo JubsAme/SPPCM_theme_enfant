@@ -3,6 +3,9 @@
  *
  * - Bouton hamburger : ouvre/ferme le panneau (mobile et tablette).
  * - Ajoute un bouton +/× (chevron sur ordinateur) à chaque élément ayant un sous-menu.
+ * - Mobile/tablette : un clic sur le terme OU sur le « + » ouvre le sous-menu (le terme ne
+ *   redirige pas). Si le terme a une vraie page, un lien « Voir … » est ajouté en tête du
+ *   sous-menu pour y accéder. Sur ordinateur, le terme reste un lien normal.
  * - Accordéon : un seul sous-menu ouvert à la fois.
  * - Échap ferme tout ; repasser en mode ordinateur referme le panneau.
  */
@@ -76,14 +79,28 @@ class Header {
 
         btn.addEventListener('click', () => this.setSubmenu(li, !li.classList.contains('is-open')));
 
-        // Un lien vide (« # ») sert seulement de titre : il ouvre le sous-menu.
         const href = link.getAttribute('href');
-        if (!href || href === '#') {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                this.setSubmenu(li, !li.classList.contains('is-open'));
-            });
+        const isPlaceholder = !href || href === '#';
+
+        // Lien « Voir … » en tête du sous-menu pour garder l'accès à la page du parent
+        // (visible seulement sur mobile/tablette, voir header.css).
+        if (!isPlaceholder) {
+            const overview = document.createElement('li');
+            overview.className = 'menu-item submenu-overview';
+            const a = document.createElement('a');
+            a.href = href;
+            a.textContent = `Voir ${link.textContent.trim()}`;
+            overview.appendChild(a);
+            sub.prepend(overview);
         }
+
+        // Un lien vide (« # ») sert seulement de titre : il ouvre toujours le sous-menu.
+        // Un lien réel ouvre le sous-menu sur mobile/tablette et navigue sur ordinateur.
+        link.addEventListener('click', (e) => {
+            if (!isPlaceholder && this.desktop.matches) return;
+            e.preventDefault();
+            this.setSubmenu(li, !li.classList.contains('is-open'));
+        });
     }
 
     setSubmenu(li, open) {
