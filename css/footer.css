@@ -172,14 +172,13 @@ footer h1 {
 .logo_sppcm {
     grid-column: 1/8;
     grid-row: 10/10;
-    display: grid;
-    grid-template-columns: 20vw 20px 20vw 20px 20vw 20px 20vw;
-    grid-template-rows: 100px 20px;
+    /*display: grid;
+    grid-template-columns: 100px 20px 100px 20px 100px 20px 100px;
+    grid-template-rows: 120px;*/
 }
 
 .logo_sppcm img {
-    grid-column: 1/8;
-    grid-row: 1/1;
+    /*grid-column: 1/7;*/
     width: var(--logo-width-footer-mobile);
     height: var(--logo-height-footer-mobile);
 }
