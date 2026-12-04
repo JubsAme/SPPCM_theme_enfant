@@ -115,16 +115,18 @@ sont utilisées dans le footer du site web. */
 :root {
     --logo-height-mobile : 65px;
     --logo-width-mobile : 267px;
-    --logo-height-footer-mobile : 120px;
-    --logo-width-footer-mobile : 480px;
+    --logo-height-footer-mobile : 95px;
+    --logo-width-footer-mobile : 360px;
     --logo-height-tablet : 84px; /*à revoir*/
     --logo-width-tablet : 319px; /*à revoir*/
-    --logo-height-footer-tablet : 100px;
-    --logo-width-footer-tablet : 356px;
+    --logo-height-footer-tablet : 94px;
+    --logo-width-footer-tablet : 354px;
     --logo-height-desktop : 93px;
     --logo-width-desktop : 353px;
-    --logo-height-footer-desktop : 125px;
+    --logo-height-footer-desktop : 105px;
     --logo-width-footer-desktop : 398px;
+    --logo-height-footer-desktop2 : 119px;
+    --logo-width-footer-desktop2 : 452px;
 }
 
 /* Variables des boites - Les variables suivantes sont utilisées pour les boites du site web */
