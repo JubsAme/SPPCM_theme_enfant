@@ -1,8 +1,10 @@
 <?php
 get_sidebar();
 get_footer();
+wp_footer();
 ?>
-
+</body>
+</html>
 <footer>
     <div class="triangle_contrast"></div>
     <div class="triangle_sombre"></div>
@@ -71,12 +73,10 @@ get_footer();
             </a>
         </div>
         <div class="logo_sppcm">
-            <a href="/refonte_SPPCM/">
-                <img src="<?php echo get_theme_file_uri("images/cropped-sppcm_logo_rgb.png") ?>" alt="logo_sppcm"/>
-            </a>
+            <img src="<?php echo get_theme_file_uri("images/cropped-sppcm_logo_rgb.png") ?>" alt="logo_sppcm"/>
         </div>
         <p class="footer_credits footer_p">
-            Maquette réalisée par <a href="credits">Wordmess</a>
+            Maquette réalisée par <a href="">Wordmess</a>
         </p>
     </div>
 </footer>

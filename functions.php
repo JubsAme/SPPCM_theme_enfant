@@ -27,6 +27,25 @@ function underscores_child_assets()
         // Version dynamique recommandée en production :
         // , filemtime( get_stylesheet_directory() . '/css/main.css' )
     );
+    // CSS du header (doit venir après main.css : utilise ses variables --header-height-*)
+    wp_enqueue_style(
+        'underscores-child-header',
+        get_stylesheet_directory_uri() . '/css/header.css',
+        array('underscores-child-main'),
+        filemtime(get_stylesheet_directory() . '/css/header.css')
+    );
+}
+// CSS de la page front-page
+if (('front-page')) {
+
+    wp_enqueue_style(
+        'underscores-child-front-page',
+        get_stylesheet_directory_uri() . '/css/front-page.css',
+        array('underscores-child-main'),
+        filemtime(
+            get_stylesheet_directory() . '/css/front-page.css'
+        )
+    );
     // CSS du footer
     if (('footer')) {
         wp_enqueue_style(
@@ -61,6 +80,30 @@ function underscores_child_assets()
         );
     }
 }
+// CSS du template texte
+if (('template-textes')) {
+
+    wp_enqueue_style(
+        'underscores-child-template-textes',
+        get_stylesheet_directory_uri() . '/css/template-textes.css',
+        array('underscores-child-main'),
+        filemtime(
+            get_stylesheet_directory() . '/css/template-textes.css'
+        )
+    );
+}
+// CSS du convention collective
+if (('convention-collective')) {
+
+    wp_enqueue_style(
+        'underscores-child-convention-collective',
+        get_stylesheet_directory_uri() . '/css/convention-collective.css',
+        array('underscores-child-main'),
+        filemtime(
+            get_stylesheet_directory() . '/css/convention-collective.css'
+        )
+    );
+}
 add_action('wp_enqueue_scripts', 'underscores_child_assets');
 
 
@@ -78,6 +121,19 @@ function underscores_child_scripts()
         get_stylesheet_directory_uri() . '/js/main.js',
         array(),                // Dépendances de modules (autres modules requis avant celui-ci, si besoin).
         '1.0.0'
+    );
+        wp_enqueue_script(
+        'underscores-child-carousel',
+        get_stylesheet_directory_uri() . '/js/carousel.js',
+        array(),                // Dépendances de modules (autres modules requis avant celui-ci, si besoin).
+        '1.0.0'
+    );
+    wp_enqueue_script(
+    'underscores-child-header',
+    get_stylesheet_directory_uri() . '/js/header.js',
+    array(),
+    '1.0.0',
+    true
     );
 }
 add_action('wp_enqueue_scripts', 'underscores_child_scripts');
