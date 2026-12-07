@@ -46,6 +46,39 @@ if (('front-page')) {
             get_stylesheet_directory() . '/css/front-page.css'
         )
     );
+    // CSS du footer
+    if (('footer')) {
+        wp_enqueue_style(
+            'underscores-child-convention',
+            get_stylesheet_directory_uri() . '/css/footer.css',
+            array('underscores-child-main'),
+            filemtime(
+                get_stylesheet_directory() . '/css/footer.css'
+            )
+        );
+    }
+    //CSS du credit
+    if (('credits')) {
+        wp_enqueue_style(
+            'underscores-child-credits',
+            get_stylesheet_directory_uri() . '/css/credits.css',
+            array('underscores-child-main'),
+            filemtime(
+                get_stylesheet_directory() . '/css/credits.css'
+            )
+        );
+    }
+    // CSS de la page front-page
+    if (('front-page')) {
+        wp_enqueue_style(
+            'underscores-child-front-page',
+            get_stylesheet_directory_uri() . '/css/front-page.css',
+            array('underscores-child-main'),
+            filemtime(
+                get_stylesheet_directory() . '/css/front-page.css'
+            )
+        );
+    }
 }
 // CSS du template texte
 if (('template-textes')) {
