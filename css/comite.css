@@ -1,0 +1,242 @@
+@charset "UTF-8";
+/**
+ * Styles de la page « Comité exécutif ».
+ * Chargé seulement par le modèle template-comite.php (voir functions.php).
+ */
+.page-comite {
+  --comite-carte-bg: var(--footer-background-color, #465156);
+  --comite-photo-largeur-bureau: 20rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+  font-family: "Jost", sans-serif;
+}
+@media (min-width: 48em) {
+  .page-comite {
+    padding: 2rem 2rem 4rem;
+  }
+}
+@media (min-width: 64em) {
+  .page-comite {
+    padding: 2.5rem 5% 5rem;
+  }
+}
+.page-comite .comite__titre {
+  margin: 0 0 1.25rem;
+  color: var(--brand-color, #DA453A);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+@media (min-width: 48em) {
+  .page-comite .comite__titre {
+    margin-bottom: 1.5rem;
+    font-size: 2.25rem;
+  }
+}
+@media (min-width: 64em) {
+  .page-comite .comite__titre {
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+  }
+}
+.page-comite .comite__liste {
+  display: grid;
+  gap: 1.75rem;
+}
+@media (min-width: 48em) {
+  .page-comite .comite__liste {
+    gap: 2.5rem;
+  }
+}
+@media (min-width: 64em) {
+  .page-comite .comite__liste {
+    gap: 3.5rem;
+  }
+}
+.page-comite .membre {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 3.5rem;
+  border-radius: 22px;
+  background-color: var(--comite-carte-bg);
+  color: #fff;
+  overflow: hidden;
+}
+.page-comite .membre::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 4.5rem;
+  height: 2.5rem;
+  border-top-left-radius: 100%;
+  background-color: var(--accent-color, #00C2EA);
+  pointer-events: none;
+}
+@media (min-width: 48em) {
+  .page-comite .membre {
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+    grid-template-areas: "nom nom" "photo carte";
+    column-gap: 1.25rem;
+    row-gap: 0.75rem;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    overflow: visible;
+  }
+  .page-comite .membre::after {
+    display: none;
+  }
+  .page-comite .membre:not(:has(.membre__photo)) .membre__carte {
+    grid-column: 1/-1;
+  }
+}
+@media (min-width: 64em) {
+  .page-comite .membre {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "nom" "carte";
+    row-gap: 0;
+  }
+  .page-comite .membre:not(:has(.membre__photo)) {
+    grid-template-areas: "nom" "carte";
+  }
+  .page-comite .membre:not(:has(.membre__carte)) .membre__nom {
+    padding-bottom: 1.5rem;
+    border-radius: 22px;
+  }
+}
+.page-comite .membre__nom {
+  margin: 0;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+@media (min-width: 48em) {
+  .page-comite .membre__nom {
+    grid-area: nom;
+    color: var(--text-color, #2C3336);
+    font-size: 1.625rem;
+  }
+}
+@media (min-width: 64em) {
+  .page-comite .membre__nom {
+    padding: 1.5rem 2rem 0.5rem;
+    border-radius: 22px 22px 0 0;
+    background-color: var(--comite-carte-bg);
+    color: #fff;
+    font-size: 2.25rem;
+  }
+}
+.page-comite .membre__photo {
+  margin: 0;
+  aspect-ratio: 1/1;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.page-comite .membre__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+@media (min-width: 48em) {
+  .page-comite .membre__photo {
+    grid-area: photo;
+    align-self: start;
+    aspect-ratio: 5/6;
+  }
+}
+@media (min-width: 64em) {
+  .page-comite .membre__photo {
+    width: min(100%, var(--comite-photo-largeur-bureau));
+    margin-bottom: 1rem;
+    aspect-ratio: 4/5;
+  }
+}
+@media (min-width: 48em) {
+  .page-comite .membre__carte {
+    position: relative;
+    grid-area: carte;
+    align-self: stretch;
+    padding: 1.25rem 1.25rem 3.5rem;
+    border-radius: 22px;
+    background-color: var(--comite-carte-bg);
+    overflow: hidden;
+  }
+  .page-comite .membre__carte::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 4.5rem;
+    height: 2.5rem;
+    border-top-left-radius: 100%;
+    background-color: var(--accent-color, #00C2EA);
+    pointer-events: none;
+  }
+}
+@media (min-width: 64em) {
+  .page-comite .membre__carte {
+    padding: 0 2rem 3.5rem;
+    border-radius: 0 0 22px 22px;
+  }
+  .page-comite .membre__carte::after {
+    width: 8rem;
+    height: 3.5rem;
+  }
+}
+.page-comite .membre__role {
+  margin: 0 0 0.5rem;
+  color: var(--brand-color, #DA453A);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+@media (min-width: 64em) {
+  .page-comite .membre__role {
+    font-size: 1.375rem;
+  }
+}
+.page-comite .membre__texte,
+.page-comite .membre__texte p {
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+@media (min-width: 64em) {
+  .page-comite .membre__texte,
+  .page-comite .membre__texte p {
+    font-size: 1.0625rem;
+  }
+}
+.page-comite .membre__texte p {
+  margin: 0 0 0.75rem;
+}
+.page-comite .membre__texte p:last-child {
+  margin-bottom: 0;
+}
+.page-comite .membre__texte a {
+  color: #fff;
+  font-size: inherit;
+  font-weight: 400;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.page-comite .membre__texte ul,
+.page-comite .membre__texte ol {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+}
+.page-comite .comite__intro {
+  margin: 0 0 1.5rem;
+  color: var(--text-color, #2C3336);
+  font-size: 1rem;
+  line-height: 1.5;
+}

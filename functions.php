@@ -62,6 +62,26 @@ if (('template-textes')) {
 add_action('wp_enqueue_scripts', 'underscores_child_assets');
 
 
+// Mise en page de la page « Comité exécutif » (lit le contenu de l'éditeur).
+require_once get_stylesheet_directory() . '/inc/comite-contenu.php';
+/**
+ * Charge le CSS de la page « Comité exécutif » uniquement sur les pages qui utilisent ce modèle.
+ */
+function underscores_child_comite_assets()
+{
+    if (is_page_template('template-comite.php')) {
+        wp_enqueue_style(
+            'underscores-child-comite',
+            get_stylesheet_directory_uri() . '/css/comite.css',
+            array('underscores-child-main'),
+            filemtime(get_stylesheet_directory() . '/css/comite.css')
+        );
+    }
+}
+add_action('wp_enqueue_scripts', 'underscores_child_comite_assets');
+
+
+
 /**
  * Enregistre et charge le script JS principal du thème enfant en tant que module ES natif.
  *
