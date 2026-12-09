@@ -22,10 +22,11 @@ get_header();
 		</div>
 		<div class="liste-documents-finances">
 			<div class="meow">
-				<h2>Politique relative aux demandes d’aide et de financements (AGA 2025-01-22)</h2>
+				<h3>Politique relative aux demandes d’aide et de financements (AGA 2025-01-22)</h3>
 			</div>
+			<br>
 			<div class="meow">
-				<h2>Politique relative aux demandes d’aide et de financements (AGA 2025-01-22)</h2>
+				<h3>Politique relative aux demandes d’aide et de financements (AGA 2025-01-22)</h3>
 			</div>
 		</div>
 	</div>

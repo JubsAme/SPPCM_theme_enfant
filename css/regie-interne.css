@@ -83,9 +83,24 @@ sont utilisées dans tout le site web. */
     justify-content: space-evenly;
 }
 .meow {
+    align-items: center;
+    align-content: center;
+    padding: 30px;
+    margin: 0;
+    background-color: var(--brand-color);
+    border-radius: 20px 0px 20px 0px;
+    height: 5em;
+}
+.meow h1 {
+    transform: translateY(-30px);
     margin: 0;
     padding: 0;
-    background-color: black;
+    color: var(--text-color);
+}
+.meow h3 {
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
 }
 @media (min-width: 768px) {
 }
