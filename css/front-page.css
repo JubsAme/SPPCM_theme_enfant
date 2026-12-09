@@ -384,6 +384,7 @@ a {
         ;
     }
     .container3 {
+        white-space: none;
         padding-top: 50px;
         display: grid;
         padding-left: 20px;
@@ -420,6 +421,7 @@ a {
     }
     .carousel-contenu h2 {
         margin-bottom: 15px;
+        line-height: 2.25rem;
         /*changer le size des texts pour mieux fit le tout dans le design.*/
         font-size: var(--subtitle-size-tablet);
     }
@@ -431,7 +433,6 @@ a {
     }
     .carousel-contenu p {
         font-size: var(--p-size-desktop);
-        margin-bottom: none !important;
     }
     .lien-collection {
     flex-direction: row-reverse;
@@ -439,7 +440,7 @@ a {
     .imgC3 {
     background-image: url('../images/n_TR4_o22WBG1o.jpg');
     grid-area: imgC3;
-    height: 1600px;
+    height: 550px;
     }
     .text-button{
         font-size: var(--button-text-size-desktop);
@@ -493,8 +494,11 @@ a {
         grid-template-columns: repeat(12, minmax(0, 1fr));
         grid-template-areas: 
         ". mainTitle mainTitle mainTitle mainTitle mainTitle . . . . . ."
-        ". imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 ."
-        ". p1 p1 p1 p1 p1 . p3 p3 p3 p3 ."
+        ". imgC3 imgC3 imgC3 imgC3 imgC3 . p1 p1 p1 p1 ."
+        ". imgC3 imgC3 imgC3 imgC3 imgC3 p3 p3 p3 p3 . ."
+        ". imgC3 imgC3 imgC3 imgC3 imgC3 . . . . . ."
+        ". imgC3 imgC3 imgC3 imgC3 imgC3 . . . . . ."
+        ". imgC3 imgC3 imgC3 imgC3 imgC3 . . . . . ."
         ;
     }
     .container4 {
