@@ -59,6 +59,32 @@ li:hover .btn-infolettres {
   font-size: var(--button-text-size-mobile);
 }
 
+.btn-GoToTop {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: var(--brand-color);
+  color: var(--text-color-contrast);
+  font-size: var(--button-text-size-mobile);
+  border-radius: 0px 20px 0px 20px;
+  height: 5rem;
+  width: 5rem;
+
+  text-decoration: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}
+
+.btn-GoToTop:hover {
+  background-color: var(--brand-color-contrast);
+}
+
+.btn-GoToTop:visited {
+  color: var(--text-color-contrast);
+}
+
 .contenu {
   grid-column: 1 / 5;
   min-width: 0;
@@ -68,7 +94,6 @@ li:hover .btn-infolettres {
 .contenu a span,
 .contenu span a {
   font-family: var(--font) !important;
-  font-size: var(--links-size-tablet) !important;
   font-weight: var(--links-weight);
   color: var(--accent-color);
 }

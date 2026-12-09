@@ -18,7 +18,7 @@ get_header();
         // requète => retourne un objet contenant un tableau d'objet $post
         $the_query = new WP_Query($args);
         if ($the_query->have_posts()): ?>
-            <div class="wrapper">
+            <div class="wrapper" id="Top">
                 <ul>
                     <?php while ($the_query->have_posts()) : $the_query->the_post(); ?>
                         <li>
@@ -45,6 +45,7 @@ get_header();
         wp_reset_query();
 
         ?>
+        <a class="btn-GoToTop   " href="#Top">˄</a>
     </div>
 </main>
 
