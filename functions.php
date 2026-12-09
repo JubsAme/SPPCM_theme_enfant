@@ -105,6 +105,21 @@ if (('convention-collective')) {
     );
 }
 add_action('wp_enqueue_scripts', 'underscores_child_assets');
+    // CSS de la page Infolettre
+    if (is_page('infolettre-accueil')) {
+
+        wp_enqueue_style(
+            'underscores-child-infolettre-accueil',
+            get_stylesheet_directory_uri() . '/css/infolettres.css',
+            array('underscores-child-main'),
+            filemtime(
+                get_stylesheet_directory() . '/css/infolettres.css'
+            )
+        );
+    }
+}
+add_action('wp_enqueue_scripts', 'underscores_child_assets');
+
 
 
 /**
