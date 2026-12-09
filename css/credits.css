@@ -7,8 +7,19 @@
 
 .credits_contenu {
     display: grid;
-    grid-template-columns: 100px 20px 100px 20px 100px 20px 100px;
-    grid-template-rows: 20px 135px 20px 1fr 20px 1fr 20px 420px 20px;
+    gap: 1.25em 1.25em;
+    padding-left: 1.25em;
+    padding-right: 1.25em;
+    width: 100%;
+    grid-template-rows: 0 9em 28em 28em 26em 0;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas: 
+    ". . . ."
+    "titre_credits titre_credits titre_credits ."
+    "credits_juba credits_juba credits_alessa credits_alessa"
+    "credits_christian credits_christian credits_anast credits_anast"
+    ". credits_maxim credits_maxim ."
+    ". . . .";
 }
 
 .credits_contenu h2 {
@@ -22,34 +33,28 @@
 .titre_credits {
     padding: 0 0 0 0;
     margin: 0 0 0 0;
-    grid-column: 1/8;
-    grid-row: 2/2;
+    grid-area: titre_credits;
     font-size: var(--title-size-mobile);
 }
 
 .credits_juba {
-    grid-column: 1/4;
-    grid-row: 4/4;
+    grid-area: credits_juba;
 }
 
 .credits_alessa {
-    grid-column: 5/8;
-    grid-row: 4/4;
+    grid-area: credits_alessa;
 }
 
 .credits_christian {
-    grid-column: 1/4;
-    grid-row: 6/6;
+    grid-area: credits_christian;
 }
 
 .credits_anastasia {
-    grid-column: 5/8;
-    grid-row: 6/6;
+    grid-area: credits_anast;
 }
 
 .credits_maxim {
-    grid-column: 3/6;
-    grid-row: 8/8;
+    grid-area: credits_maxim;
 }
 
 .img_portrait {
@@ -65,9 +70,19 @@
 @media (min-width: 768px) {
     .credits_contenu {
         display: grid;
-        flex-direction: column;
-        grid-template-columns: 73px 20px 73px 20px 73px 20px 73px 20px 74px 20px 74px 20px 74px 20px 74px;
-        grid-template-rows: 20px 100px 20px 1fr 20px 1fr 20px 610px 20px;
+        gap: 1.25em 1.25em;
+        padding-left: 1.25em;
+        padding-right: 1.25em;
+        width: 100%;
+        grid-template-rows: 0 6em 40.2em 40.2em 38em 0;
+        grid-template-columns: repeat(8, 1fr);
+        grid-template-areas: 
+        ". . . . . . . ."
+        "titre_credits titre_credits titre_credits titre_credits titre_credits titre_credits titre_credits titre_credits"
+        "credits_juba credits_juba credits_juba credits_juba credits_alessa credits_alessa credits_alessa credits_alessa"
+        "credits_christian credits_christian credits_christian credits_christian credits_anast credits_anast credits_anast credits_anast"
+        ". . credits_maxim credits_maxim credits_maxim credits_maxim . ."
+        ". . . . . . . .";
     }
 
     .credits_contenu h2 {
@@ -79,34 +94,7 @@
     }
 
     .titre_credits {
-        grid-column: 1/16;
-        grid-row: 2/2;
         font-size: var(--title-size-tablet);
-    }
-
-    .credits_juba {
-        grid-column: 1/8;
-        grid-row: 4/4;
-    }
-
-    .credits_alessa {
-        grid-column: 9/16;
-        grid-row: 4/4;
-    }
-
-    .credits_christian {
-        grid-column: 1/8;
-        grid-row: 6/6;
-    }
-
-    .credits_anastasia {
-        grid-column: 9/16;
-        grid-row: 6/6;
-    }
-
-    .credits_maxim {
-        grid-column: 5/12;
-        grid-row: 8/8;
     }
 
     .img_portrait {
@@ -123,9 +111,18 @@
 @media (min-width: 1024px) {
     .credits_contenu {
         display: grid;
-        flex-direction: column;
-        grid-template-columns: 64px 20px 63px 20px 64px 20px 64px 20px 63px 20px 64px 20px 64px 20px 63px 20px 64px 20px 64px 20px 63px 20px 64px;
-        grid-template-rows: 20px 100px 20px 1fr 20px 1fr 20px;
+        gap: 1.25em 1.25em;
+        padding-left: 1.25em;
+        padding-right: 1.25em;
+        width: 100%;
+        grid-template-rows: 0 7em 38.2em 38.2em 0;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-areas: 
+        ". . . . . . . . . . . ."
+        "titre_credits titre_credits titre_credits titre_credits titre_credits titre_credits titre_credits titre_credits titre_credits titre_credits . ."
+        "credits_juba credits_juba credits_juba credits_juba credits_alessa credits_alessa credits_alessa credits_alessa credits_christian credits_christian credits_christian credits_christian" 
+        ". . credits_anast credits_anast credits_anast credits_anast credits_maxim credits_maxim credits_maxim credits_maxim . ."
+        ". . . . . . . . . . . .";
     }
 
     .credits_contenu h2 {
@@ -137,34 +134,7 @@
     }
 
     .titre_credits {
-        grid-column: 1/19;
-        grid-row: 2/2;
         font-size: var(--title-size-desktop);
-    }
-
-    .credits_juba {
-        grid-column: 1/8;
-        grid-row: 4/4;
-    }
-
-    .credits_alessa {
-        grid-column: 9/16;
-        grid-row: 4/4;
-    }
-
-    .credits_christian {
-        grid-column: 17/24;
-        grid-row: 4/4;
-    }
-
-    .credits_anastasia {
-        grid-column: 5/12;
-        grid-row: 6/6;
-    }
-
-    .credits_maxim {
-        grid-column: 13/20;
-        grid-row: 6/6;
     }
 
     .img_portrait {
@@ -181,9 +151,18 @@
 @media (min-width: 1440px) {
     .credits_contenu {
         display: grid;
-        flex-direction: column;
-        grid-template-columns: 98px 20px 98px 20px 98px 20px 98px 20px 98px 20px 98px 20px 98px 20px 98px 20px 98px 20px 98px 20px 98px 20px 98px;
-        grid-template-rows: 20px 100px 20px 1fr 20px 1fr 20px;
+        gap: 1.25em 1.25em;
+        padding-left: 1.25em;
+        padding-right: 1.25em;
+        width: 100%;
+        grid-template-rows: 0 7em 50em 50em 0;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-areas: 
+        ". . . . . . . . . . . ."
+        "titre_credits titre_credits titre_credits titre_credits titre_credits titre_credits titre_credits . . . . ."
+        "credits_juba credits_juba credits_juba credits_juba credits_alessa credits_alessa credits_alessa credits_alessa credits_christian credits_christian credits_christian credits_christian" 
+        ". . credits_anast credits_anast credits_anast credits_anast credits_maxim credits_maxim credits_maxim credits_maxim . ."
+        ". . . . . . . . . . . .";
     }
 
     .credits_contenu h2 {
@@ -195,34 +174,7 @@
     }
 
     .titre_credits {
-        grid-column: 1/19;
-        grid-row: 2/2;
         font-size: var(--title-size-desktop);
-    }
-
-    .credits_juba {
-        grid-column: 1/8;
-        grid-row: 4/4;
-    }
-
-    .credits_alessa {
-        grid-column: 9/16;
-        grid-row: 4/4;
-    }
-
-    .credits_christian {
-        grid-column: 17/24;
-        grid-row: 4/4;
-    }
-
-    .credits_anastasia {
-        grid-column: 5/12;
-        grid-row: 6/6;
-    }
-
-    .credits_maxim {
-        grid-column: 13/20;
-        grid-row: 6/6;
     }
 
     .img_portrait {
