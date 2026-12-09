@@ -32,13 +32,12 @@ get_header();
 	<div id="fond-contrast" class="container2">
 		<h1 class="main-title">Actualité</h1>
 		<p class="main-actualitelinks common-links"><span>Toutes les</span><span class="blue-links"> actualités-></span></p>
-		<div class="main-bigActualiteImage text-dark">
+<div class="main-bigActualiteImage text-dark">
 
     <?php
-    // Récupérer les trois dernières actualités
     $args = array(
         'post_type'      => 'post',
-        'posts_per_page' => 3,
+        'posts_per_page' => 9,
         'post_status'    => 'publish',
         'orderby'        => 'date',
         'order'          => 'DESC'
@@ -53,29 +52,24 @@ get_header();
 
             <div class="carousel-piste">
 
-                <?php while ($actualites->have_posts()) :
-                    $actualites->the_post(); ?>
+                <?php
+                $compteur = 0;
+
+                while ($actualites->have_posts()) :
+                    $actualites->the_post();
+                ?>
+
+                    <!-- Ouvrir un groupe toutes les 3 actualités -->
+                    <?php if ($compteur % 3 === 0) : ?>
+                        <div class="carousel-groupe">
+                    <?php endif; ?>
 
                     <article class="carousel-slide">
 
-                        <!-- Image -->
-                        <div class="carousel-image">
-
-                            <?php if (has_post_thumbnail()) : ?>
-
-                                <?php the_post_thumbnail('large'); ?>
-
-                            <?php endif; ?>
-
-                        </div>
-
-                        <!-- Contenu -->
                         <div class="carousel-contenu">
 
-                            <!-- Titre -->
                             <h2><?php the_title(); ?></h2>
 
-                            <!-- Mini description -->
                             <p>
                                 <?php echo esc_html(
                                     wp_trim_words(get_the_excerpt(), 20)
@@ -86,25 +80,39 @@ get_header();
 
                     </article>
 
+                    <?php $compteur++; ?>
+
+                    <!-- Fermer le groupe après 3 actualités -->
+                    <?php if (
+                        $compteur % 3 === 0 ||
+                        $compteur === $actualites->post_count
+                    ) : ?>
+                        </div>
+                    <?php endif; ?>
+
                 <?php endwhile; ?>
 
             </div>
 
             <!-- Pastilles de navigation -->
-<div class="carousel-navigation">
+            <div class="carousel-navigation">
 
-    <?php for ($i = 0; $i < $actualites->post_count; $i++) : ?>
+                <?php
+                $nombreGroupes = ceil($actualites->post_count / 3);
 
-        <button
-            type="button"
-            class="carousel-pastille <?php echo $i === 0 ? 'active' : ''; ?>"
-            aria-label="Actualité <?php echo $i + 1; ?>"
-            aria-current="<?php echo $i === 0 ? 'true' : 'false'; ?>">
-        </button>
+                for ($i = 0; $i < $nombreGroupes; $i++) :
+                ?>
 
-    <?php endfor; ?>
+                    <button
+                        type="button"
+                        class="carousel-pastille <?php echo $i === 0 ? 'active' : ''; ?>"
+                        aria-label="Groupe <?php echo $i + 1; ?>"
+                        aria-current="<?php echo $i === 0 ? 'true' : 'false'; ?>">
+                    </button>
 
-</div>
+                <?php endfor; ?>
+
+            </div>
 
         </div>
 

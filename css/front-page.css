@@ -154,11 +154,10 @@ sont utilisées dans tout le site web. */
     border-radius: 20px 0px 20px 0px;
 }
 .main-bigActualiteImage {
-    background-color: var(--background-color);
+    background-color: black;
     grid-area: bigActualiteImage;
     height: fit-content;
     border-radius: 20px 0px 20px 0px;
-    overflow: hidden;
     width: 100%;
     min-width: 0;
 }
@@ -170,17 +169,29 @@ sont utilisées dans tout le site web. */
 
 .carousel-piste {
     display: flex;
-    flex-direction: row;
     flex-wrap: nowrap;
     width: 100%;
     transition: transform 0.5s ease-in-out;
 }
 
 .carousel-slide {
-    flex: 0 0 100%;
+    width: 100%;
     min-width: 0;
     box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 20px 0px 20px 0px;
+    background-color: var(--background-color);
 }
+.carousel-groupe{
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    box-sizing: border-box;
+}
+
 /*NAVIGATION DU CARROUSEL*/
 
 .carousel-navigation {
@@ -396,15 +407,18 @@ a {
     }
 }
 @media (min-width: 1024px) {
-    /* header{}*/
-        .carousel-image {
-        height: 500px;
+    .main-bigActualiteImage
+    {
+        width: 100%;
     }
-
     .carousel-contenu h2 {
+        margin-bottom: 15px;
         font-size: var(--subtitle-size-desktop);
     }
-
+    .carousel-contenu{
+        padding: 20px;
+        overflow-wrap: anywhere;
+    }
     .carousel-contenu p {
         font-size: var(--p-size-desktop);
     }
