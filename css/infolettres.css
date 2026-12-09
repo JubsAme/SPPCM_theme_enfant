@@ -140,6 +140,16 @@ li:hover .btn-infolettres {
     height: 80vh;
     overflow: scroll;
   }
+
+  .contenu a,
+  .contenu a span,
+  .contenu span a {
+    font-size: var(--links-size-tablet);
+  }
+
+  .btn-GoToTop {
+    display: none;
+  }
 }
 
 /* Desktop */
@@ -154,5 +164,11 @@ li:hover .btn-infolettres {
 
   .contenu {
     grid-column: 6 / 12;
+  }
+
+  .contenu a,
+  .contenu a span,
+  .contenu span a {
+    font-size: var(--links-size-desktop);
   }
 }
