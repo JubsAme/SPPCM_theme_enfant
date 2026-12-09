@@ -7,6 +7,7 @@ function underscores_child_assets()
 {
 
     // Style du thème parent
+    commentaire super utile afin de tester WOW!
     wp_enqueue_style(
         'underscores-style',
         get_template_directory_uri() . '/style.css'
