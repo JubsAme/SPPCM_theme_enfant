@@ -90,6 +90,10 @@ li:hover .btn-infolettres {
   min-width: 0;
 }
 
+.contenu div {
+  min-width: 0;
+}
+
 .contenu a,
 .contenu a span,
 .contenu span a {
@@ -138,13 +142,14 @@ li:hover .btn-infolettres {
     display: grid;
     grid-column: 4 / 9;
     height: 80vh;
-    overflow: scroll;
+    overflow-y: scroll;
+    overflow-x: clip;
   }
 
   .contenu a,
   .contenu a span,
   .contenu span a {
-    font-size: var(--links-size-tablet);
+    font-size: var(--links-size-tablet) !important;
   }
 
   .btn-GoToTop {
