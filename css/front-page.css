@@ -1,0 +1,491 @@
+@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+* {
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+html {
+    padding: 0;
+    margin: 0;
+}
+.skip-link {
+    display: none;
+}
+.site-title {
+    padding: 0;
+    margin: 0;
+}
+.site-main {
+    padding: 0;
+    margin: 0;
+}
+/**
+ * main.scss — Point d'entrée principal de la compilation Sass.
+ *
+ * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
+ * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
+ * uniquement des imports.
+ *
+ * Utiliser @use (pas @import, qui est déprécié) :
+ *   @use 'chemin/vers/nom-du-fichier';
+ *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
+ *     l'extension ni le underscore dans l'import)
+ *
+ * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
+ * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
+ * d'accumuler tous les fichiers .scss dans un seul dossier.
+ *
+ * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
+ * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
+ * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
+ *
+ * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
+ * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
+ */
+
+/*# sourceMappingURL=main.css.map */
+/* Couleurs globales - Les variables de couleurs suivantes
+sont utilisées dans tout le site web. */
+
+/* Section custom*/
+    .text-rouge-titre { color: var(--brand-color); }
+    .text-contrast-titre { color: var(--text-color-contrast); }
+    .text-dark { color: #2C3336;}
+
+/* ***************************************
+            Styles généraux
+*************************************** */ 
+
+.blue-links {
+    color: var(--accent-color);
+}
+.common-links {
+    font-weight: bold;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-color);
+    text-decoration-thickness: 3px;
+}
+.text-button {
+    font-size: var(--button-text-size-mobile);
+    font-weight: bold;
+    margin: 0;
+    padding: 0;
+    text-wrap: nowrap;
+}
+
+/* PAGE D'ACCUEIL */
+.main-title {
+    grid-area: mainTitle;
+    margin: 0;
+    padding: 0;
+}
+
+.main-text {
+    grid-area: maintexte;
+}
+.main-p1 {
+    grid-area: p1;
+}
+.main-p2 {
+    grid-area: p2;
+}
+.main-p3 {
+    grid-area: p3;
+}
+.container {
+    display: grid;
+    gap: 20px 20px;
+    padding-left: 20px;
+    padding-right: 20px;
+    width: 100%;
+    /*grid-template-rows: 9em 9em 9em 9em;*/
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas: 
+    "mainTitle mainTitle mainTitle ."
+    "p1 p1 p1 p1"
+    "p2 p2 p2 p2"
+    "p3 p3 p3 p3"
+    ;
+
+}
+.main-link1 {
+    grid-area: mainLink1;
+}
+.main-link2 {
+    grid-area: mainLink2;
+}
+.main-info {
+    grid-area: mainInfo;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+.main-lettre {
+    grid-area: mainLettre;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0;
+    padding: 0;
+}
+.main-infolettre {
+    grid-area: mainInfolettre;
+    margin: 0;
+    padding: 0;
+}
+.main-lisez {
+    grid-area: mainLisez;
+    margin: 0;
+    padding: 0;
+}
+
+.main-infolettrelinks {
+    grid-area: mainInfolettreLinks;
+}
+.main-tinyInfolettreImage {
+    background-color: black;
+    grid-area: tinyInfolettreImage;
+    border-radius: 20px 0px 20px 0px;
+}
+.main-bigActualiteImage {
+    background-color: var(--background-color);
+    grid-area: bigActualiteImage;
+    height: fit-content;
+    border-radius: 20px 0px 20px 0px;
+    overflow: hidden;
+    width: 100%;
+    min-width: 0;
+}
+.carousel-actualites {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.carousel-piste {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+/*NAVIGATION DU CARROUSEL*/
+
+.carousel-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+}
+
+/*PASTILLES*/
+
+.carousel-pastille {
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #999999;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+/*PASTILLE ACTIVE*/
+
+.carousel-pastille.active {
+    background-color: var(--brand-color);
+    transform: scale(1.2);
+}
+
+/*SURVOL*/
+
+.carousel-pastille:hover {
+    background-color: var(--brand-color-contrast);
+}
+.main-actualitelinks {
+    grid-area: actualitelinks;
+
+}
+.container2 {
+        padding-top: 50px;
+    display: grid;
+    gap: 20px 20px;
+    padding-left: 20px;
+    padding-right: 20px;
+    width: 100%;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas: 
+    "mainTitle mainTitle mainTitle mainTitle"
+    "bigActualiteImage bigActualiteImage bigActualiteImage bigActualiteImage"
+    "actualitelinks actualitelinks actualitelinks ."
+    "mainLink1 mainLink1 mainLink1 ."
+    "mainLisez mainLisez mainLisez ."
+    "mainInfolettre mainInfolettre mainInfolettre ."
+    "mainInfo mainInfo mainInfo mainLettre"
+    "mainLink2 mainLink2 mainLink2 mainLink2"
+    "mainInfolettreLinks mainInfolettreLinks mainInfolettreLinks mainInfolettreLinks"
+    ;
+}
+.imgC3 {
+    background-image: url('../images/n_TR4_o22WBG1o.jpg');
+    grid-area: imgC3;
+    height: 400px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+.lien-collection {
+    display: flex;
+    flex-direction: row;
+}
+.container3 {
+    padding-top: 50px;
+    padding-top: 50px;
+    display: grid;
+    gap: 20px 20px;
+    padding-left: 20px;
+    padding-right: 20px;
+    width: 100%;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas: 
+    "mainTitle mainTitle mainTitle mainTitle"
+    "imgC3 imgC3 imgC3 imgC3"
+    "p3 p3 p3 p3"
+    "p1 p1 p1 p1"
+    ;
+}
+.container4 {
+   padding-top: 50px;
+    display: grid;
+    padding-left: 20px;
+    padding-right: 20px;
+    columns: 4;
+    justify-content: space-between;
+    gap: 20px 20px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: 
+    "mainTitle mainTitle mainTitle mainTitle"
+    "p1 p1 p1 p1"
+    "p2 p2 p2 p2"
+
+    ;
+}
+#fond-contrast {
+    background-color: var(--footer-background-color);
+    color: var(--text-color-contrast);
+}
+.div-bg-red {
+    align-items: center;
+    align-content: center;
+    padding: 30px;
+    background-color: var(--brand-color);
+    border-radius: 20px 0px 20px 0px;
+    height: 5em;
+}
+.div-texte-front-page {
+    /* background-image: url("B_vG6wHs-8N2ok.jpg"); */
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+text {
+    font-weight: semibold;
+}
+h1 {
+    font-size: var(--title-size-mobile);
+    font-weight: var(--title-weight);
+}
+h2 {
+    font-size: var(--subtitle-size-mobile);
+    font-weight: var(--subtitle-weight);
+    /* padding: var(--subti); existe pas*/
+}
+a {
+    font-size: var(--links-size-mobile);
+    font-weight: var(--links-weight);
+}
+@media (min-width: 768px) {
+    .imgC3 {
+    background-image: url('../images/n_TR4_o22WBG1o.jpg');
+    grid-area: imgC3;
+    height: 800px;
+    }
+    .text-button{
+        font-size: var(--button-text-size-tablet);
+    }
+    .container {
+        padding-top: 50px;
+        padding-left: 20px;
+        padding-right: 20px;
+        display: grid;
+        grid-template-rows: 8em 10em 8em 8em;
+        gap: 20px 20px;
+        grid-template-columns: repeat(8, 1fr);
+        grid-template-areas: 
+        "mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle"
+        "p1 p1 p1 p1 p1 p1 p1 p1"
+        "p2 p2 p2 p2 p2 p2 p2 p2"
+        "p3 p3 p3 p3 . . . ."
+        ;
+        height: 70em;
+        background-image: url('../images/dom.png');
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: bottom;
+    }
+    .container2 {
+        padding-top: 50px;
+        display: grid;
+        justify-content: space-between;
+        gap: 20px 20px;
+        grid-template-columns: repeat(8, 1fr);
+        grid-template-areas: 
+        "mainTitle mainTitle mainTitle mainTitle . . . ."
+        "bigActualiteImage bigActualiteImage bigActualiteImage bigActualiteImage bigActualiteImage bigActualiteImage bigActualiteImage bigActualiteImage"
+        "actualitelinks actualitelinks actualitelinks . . . . ."
+        "mainLink1 mainLink1 mainLink1 . . . . ."
+        "mainLisez mainLisez mainLisez . . tinyInfolettreImage tinyInfolettreImage tinyInfolettreImage"
+        "mainInfolettre mainInfolettre mainInfolettre. . tinyInfolettreImage tinyInfolettreImage tinyInfolettreImage"
+        "mainInfo mainInfo mainInfo mainLettre mainLettre tinyInfolettreImage tinyInfolettreImage tinyInfolettreImage"
+        "mainLink2 mainLink2 mainLink2 . . . . ."
+        "mainInfolettreLinks mainInfolettreLinks mainInfolettreLinks . . . . ."
+        ;
+    }
+    .container3 {
+        padding-top: 50px;
+        display: grid;
+        padding-left: 20px;
+        padding-right: 20px;
+        justify-content: space-between;
+        gap: 20px 20px;
+        grid-template-columns: repeat(8, 1fr);
+        grid-template-areas: 
+        "mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle . ."
+        "imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3"
+        "p1 p1 p1 p1 . p3 p3 p3"
+        ;
+    }
+    .container4 {
+        padding-top: 50px;
+        display: grid;
+        padding-left: 20px;
+        padding-right: 20px;
+        justify-content: space-between;
+        gap: 20px 20px;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        grid-template-areas: 
+        "mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle"
+        "p1 p1 p1 p1 p1 p1 p1 ."
+        "p2 p2 p2 p2 . . . ."
+    
+        ;
+    }
+}
+@media (min-width: 1024px) {
+    /* header{}*/
+        .carousel-image {
+        height: 500px;
+    }
+
+    .carousel-contenu h2 {
+        font-size: var(--subtitle-size-desktop);
+    }
+
+    .carousel-contenu p {
+        font-size: var(--p-size-desktop);
+    }
+    .lien-collection {
+    flex-direction: row-reverse;
+    }
+    .imgC3 {
+    background-image: url('../images/n_TR4_o22WBG1o.jpg');
+    grid-area: imgC3;
+    height: 1600px;
+    }
+    .text-button{
+        font-size: var(--button-text-size-desktop);
+    }
+    .container {
+        padding-top: 50px;
+        padding-left: 20px;
+        padding-right: 20px;
+        display: grid;
+        grid-template-rows: 9em 9em 9em 12em;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-areas: 
+        "mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle . . . ."
+        "p1 p1 p1 p1 p1 p1 p1 p1 p1 p1 p1 p1"
+        "p2 p2 p2 p2 p2 p2 p2 p2 p2 p2 p2 p2"
+        "p3 p3 p3 p3 p3 . . . . . . ."
+        ;
+        height: 90em;
+        background-image: url('../images/dom.png');
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: bottom;
+    }
+    .container2 {
+    padding-top: 50px;
+        display: grid;
+        columns: 12;
+        justify-content: space-between;
+        gap: 20px 20px;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-template-areas: 
+        ". mainTitle mainTitle mainTitle . . . . . . . ."
+        ". bigActualiteImage bigActualiteImage bigActualiteImage bigActualiteImage bigActualiteImage bigActualiteImage bigActualiteImage bigActualiteImage bigActualiteImage bigActualiteImage ."
+        ". actualitelinks actualitelinks actualitelinks . . . . . . . ."
+        ". mainLink1 mainLink1 mainLink1 . . . . . . . ."
+        ". mainLisez mainLisez mainLisez mainLisez . . . tinyInfolettreImage tinyInfolettreImage tinyInfolettreImage ."
+        ". mainInfolettre mainInfolettre mainInfolettre . . . . tinyInfolettreImage tinyInfolettreImage tinyInfolettreImage ."
+        ". mainInfo mainInfo mainInfo mainInfo mainLettre mainLettre mainLettre tinyInfolettreImage tinyInfolettreImage tinyInfolettreImage ."
+        ". mainLink2 mainLink2 mainLink2 . . . . . . . ."
+        ". mainInfolettreLinks mainInfolettreLinks mainInfolettreLinks . . . . . . . ."
+        ;
+    }
+    .container3 {
+        padding-top: 50px;
+        display: grid;
+        padding-left: 20px;
+        padding-right: 20px;
+        columns: 12;
+        justify-content: space-between;
+        gap: 20px 20px;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-template-areas: 
+        ". mainTitle mainTitle mainTitle mainTitle mainTitle . . . . . ."
+        ". imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 ."
+        ". p1 p1 p1 p1 p1 . p3 p3 p3 p3 ."
+        ;
+    }
+    .container4 {
+        padding-top: 50px;
+        display: grid;
+        padding-left: 20px;
+        padding-right: 20px;
+        columns: 12;
+        justify-content: space-between;
+        gap: 20px 20px;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-template-areas: 
+        ". mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle . . . ."
+        ". p1 p1 p1 p1 p1 . . . . . ."
+        ". p2 p2 p2 p2 . . . . . . ."
+    
+        ;
+    }
+    }

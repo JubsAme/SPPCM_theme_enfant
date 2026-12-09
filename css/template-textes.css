@@ -1,0 +1,138 @@
+    /* CONTENEUR PRINCIPAL */
+
+    .section-bleue {
+        position: relative;
+        isolation: isolate;
+        background-color: #00B6D5;
+        color: #FFFFFF;
+        border-radius: 15px 0px 15px 0px;
+        padding: 20px;
+        margin: 0 15px 15px;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    /* RECTANGLE GRIS ET COINS BLEUS */
+
+    .section-bleue::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: #494348;
+        border-radius: 70px 0px 70px 0px;
+        z-index: -1;
+    }
+
+    /* TITRE DE LA SECTION */
+
+    .titre-section-bleue {
+        font-size: 18px;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin: 0 0 15px;
+        line-height: 1.4;
+    }
+
+    /* TEXTE DE LA SECTION */
+
+    .texte-section-bleue {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #FFFFFF;
+    }
+
+    /* PARAGRAPHES */
+
+    .texte-section-bleue p {
+        margin: 0 0 15px;
+    }
+
+    .texte-section-bleue p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* LIENS */
+
+    .texte-section-bleue a {
+        color: #FFFFFF;
+        text-decoration: underline;
+        overflow-wrap: anywhere;
+    }
+
+    /* LISTES */
+
+    .texte-section-bleue ul,
+    .texte-section-bleue ol {
+        padding-left: 20px;
+        margin-bottom: 15px;
+    }
+    /* CONTENEUR PRINCIPAL */
+
+.section-rouge {
+    position: relative;
+    isolation: isolate;
+    background-color: #A3170D;
+    color: #191919;
+    border-radius: 0px 15px 0px 15px;
+    padding: 25px 20px;
+    margin: 0 15px 15px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* RECTANGLE ROUGE ET COINS ROUGE FONCÉ */
+
+.section-rouge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #DA453A;
+    border-radius: 0px 50px 0px 50px;
+    z-index: -1;
+}
+
+/* TITRE DE LA SECTION */
+
+.titre-section-rouge {
+    font-size: 18px;
+    font-weight: 700;
+    color: #191919;
+    text-align: center;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* TEXTE DE LA SECTION */
+
+.texte-section-rouge {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #191919;
+    text-align: center;
+}
+
+/* PARAGRAPHES */
+
+.texte-section-rouge p {
+    margin: 0 0 15px;
+}
+
+.texte-section-rouge p:last-child {
+    margin-bottom: 0;
+}
+
+/* LIENS */
+
+.texte-section-rouge a {
+    color: #191919;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+/* LISTES */
+
+.texte-section-rouge ul,
+.texte-section-rouge ol {
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
