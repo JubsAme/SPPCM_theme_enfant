@@ -65,7 +65,7 @@ get_header();
                     <?php endif; ?>
 
                     <article class="carousel-slide">
-
+											<div class='OffsetCouleur-carousel-slide'>
                         <div class="carousel-contenu">
 
                             <h2><?php the_title(); ?></h2>
@@ -77,7 +77,7 @@ get_header();
                             </p>
 
                         </div>
-
+											</div>
                     </article>
 
                     <?php $compteur++; ?>

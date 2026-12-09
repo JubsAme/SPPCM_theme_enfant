@@ -154,10 +154,8 @@ sont utilisées dans tout le site web. */
     border-radius: 20px 0px 20px 0px;
 }
 .main-bigActualiteImage {
-    background-color: black;
     grid-area: bigActualiteImage;
     height: fit-content;
-    border-radius: 20px 0px 20px 0px;
     width: 100%;
     min-width: 0;
 }
@@ -176,11 +174,20 @@ sont utilisées dans tout le site web. */
 
 .carousel-slide {
     width: 100%;
+    height: auto;
     min-width: 0;
     box-sizing: border-box;
     overflow: hidden;
     border-radius: 20px 0px 20px 0px;
+    background-color: var(--brand-color);
+}
+.OffsetCouleur-carousel-slide{
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    border-radius: 0px 60px 0px 60px;
     background-color: var(--background-color);
+    z-index:2;
 }
 .carousel-groupe{
     flex: 0 0 100%;
@@ -413,14 +420,18 @@ a {
     }
     .carousel-contenu h2 {
         margin-bottom: 15px;
-        font-size: var(--subtitle-size-desktop);
+        /*changer le size des texts pour mieux fit le tout dans le design.*/
+        font-size: var(--subtitle-size-tablet);
     }
     .carousel-contenu{
-        padding: 20px;
+        padding-top: 20px;
+        padding-right: 20px;
+        padding-left: 20px;
         overflow-wrap: anywhere;
     }
     .carousel-contenu p {
         font-size: var(--p-size-desktop);
+        margin-bottom: none !important;
     }
     .lien-collection {
     flex-direction: row-reverse;
