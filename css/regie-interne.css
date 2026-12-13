@@ -52,19 +52,27 @@ sont utilisées dans tout le site web. */
     grid-area: mainTitleRegie;
     margin: 0;
     padding: 0;
-    color: blueviolet;
+    color: var(--text-color);
 }
 .main-title-finances {
     grid-area: mainTitleFinances;
     margin: 0;
     padding: 0;
-    color: green;
+    color: var(--text-color);
 }
 
 .liste-documents-regie{
     margin: 0;
     padding: 0;
     grid-area: documentsRegie;
+}
+.documents-pdf-regie {
+    margin: 0;
+    padding: 0;
+    grid-area: documentsPDFRegie;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
 }
 .documents-pdf-finances {
     margin: 0;
@@ -82,39 +90,82 @@ sont utilisées dans tout le site web. */
     flex-direction: column;
     justify-content: space-evenly;
 }
-.meow {
+.zone-pdf {
     align-items: center;
     align-content: center;
-    padding: 30px;
     margin: 0;
     background-color: var(--brand-color);
-    border-radius: 20px 0px 20px 0px;
+    border-radius: 0em 1.25em 0em 1.25em ;
     height: 5em;
 }
-.meow h1 {
-    transform: translateY(-30px);
+.zone-regie {
+    align-items: center;
+    align-content: center;
     margin: 0;
-    padding: 0;
-    color: var(--text-color);
+    background-color: var(--brand-color);
+    border-radius: 1.25em 0em 1.25em 0em;
+    height: 5em;
 }
-.meow h3 {
+.zone-pdf h2 {
+    margin: 0;
+    justify-self: center;
+    padding: 0;
+
+    color: var(--text-color-contrast);
+}
+.zone-regie h3 {
     margin: 0;
     padding: 0;
-    color: var(--text-color);
+    padding-left: 1em;
+    padding-right: 1em;
+    color: var(--text-color-contrast);
+}
+.container-regie-interne {
+    display: grid;
+    gap: 1.25em 1.25em;
+    padding-left: 1.25em;
+    padding-right: 1.25em;
+    padding-bottom: 10em;
+    width: 100%;
+    /*grid-template-rows: 9em 9em 9em 9em;*/
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas: 
+    "mainTitleRegie mainTitleRegie mainTitleRegie mainTitleRegie"
+    "documentsPDFRegie documentsRegie documentsRegie documentsRegie"
+    "mainTitleFinances mainTitleFinances mainTitleFinances mainTitleFinances"
+    "documentsPDFFinances documentsFinances documentsFinances documentsFinances"
+    ;
 }
 @media (min-width: 768px) {
+    .container-regie-interne {
+        display: grid;
+        gap: 1.25em 1.25em;
+        padding-left: 1.25em;
+        padding-right: 1.25em;
+        width: 100%;
+        /*grid-template-rows: 9em 9em 9em 9em;*/
+        grid-template-columns: repeat(8, 1fr);
+        grid-template-areas: 
+        "mainTitleRegie mainTitleRegie mainTitleRegie mainTitleRegie mainTitleRegie . . ."
+        "documentsPDFRegie documentsRegie documentsRegie documentsRegie documentsRegie documentsRegie . ."
+        "mainTitleFinances mainTitleFinances mainTitleFinances mainTitleFinances . . . ."
+        "documentsPDFFinances documentsFinances documentsFinances documentsFinances documentsFinances documentsFinances . ."
+
+        ;
+    }
 }
 @media (min-width: 1024px) {
     .container-regie-interne {
         display: grid;
-        gap: 20px 20px;
-        padding-left: 20px;
-        padding-right: 20px;
+        gap: 1.25em 1.25em;
+        padding-left: 1.25em;
+        padding-right: 1.25em;
         width: 100%;
         /*grid-template-rows: 9em 9em 9em 9em;*/
         grid-template-columns: repeat(12, 1fr);
         grid-template-areas: 
         ". mainTitleRegie mainTitleRegie mainTitleRegie mainTitleRegie mainTitleRegie . . . . . ."
+        ". documentsPDFRegie documentsRegie documentsRegie documentsRegie documentsRegie documentsRegie documentsRegie documentsRegie . . ."
         ". mainTitleFinances mainTitleFinances mainTitleFinances mainTitleFinances . . . . . . ."
         ". documentsPDFFinances documentsFinances documentsFinances documentsFinances documentsFinances documentsFinances documentsFinances documentsFinances . . ."
 
