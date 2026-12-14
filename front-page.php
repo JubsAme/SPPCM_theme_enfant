@@ -67,7 +67,6 @@ get_header();
                     <article class="carousel-slide">
 											<div class='OffsetCouleur-carousel-slide'>
                         <div class="carousel-contenu">
-
                             <h2><?php the_title(); ?></h2>
 
                             <p>
