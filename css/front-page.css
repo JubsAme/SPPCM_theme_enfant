@@ -194,9 +194,12 @@ sont utilisées dans tout le site web. */
     width: 100%;
     min-width: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 20px;
     box-sizing: border-box;
+}
+.carousel-contenu h2 {
+    font-size: var(--subtitle-size-mobile);
 }
 
 /*NAVIGATION DU CARROUSEL*/
@@ -340,7 +343,7 @@ a {
     .imgC3 {
     background-image: url('../images/n_TR4_o22WBG1o.jpg');
     grid-area: imgC3;
-    height: 800px;
+    height: 500px;
     }
     .text-button{
         font-size: var(--button-text-size-tablet);
@@ -412,6 +415,12 @@ a {
         "p2 p2 p2 p2 . . . ."
     
         ;
+    }
+    .carousel-groupe{
+        grid-template-columns: 1fr;
+    }
+        .carousel-contenu h2 {
+        font-size: var(--subtitle-size-mobile);
     }
 }
 @media (min-width: 1024px) {
@@ -516,5 +525,8 @@ a {
         ". p2 p2 p2 p2 . . . . . . ."
     
         ;
+    }
+    .carousel-groupe {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     }
