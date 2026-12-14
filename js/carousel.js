@@ -7,17 +7,17 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!carousel) return;
 
     const piste = carousel.querySelector(".carousel-piste");
-    const slides = carousel.querySelectorAll(".carousel-slide");
+    const groupes = carousel.querySelectorAll(".carousel-groupe");
     const pastilles = carousel.querySelectorAll(".carousel-pastille");
 
-    if (!piste || slides.length === 0) return;
+    if (!piste || groupes.length === 0) return;
 
     let index = 0;
     let intervalle;
 
 
     // AFFICHER LA DIAPOSITIVE
-   
+
 
     function afficherSlide() {
 
@@ -34,15 +34,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // DÉFILEMENT AUTOMATIQUE
-    
+
 
     function demarrerDefilement() {
 
         clearInterval(intervalle);
 
+        if (groupes.length <= 1) return;
+
         intervalle = setInterval(function () {
 
-            index = (index + 1) % slides.length;
+            index = (index + 1) % groupes.length;
 
             afficherSlide();
 
@@ -50,7 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-   
+
     // CLIC SUR UNE PASTILLE
 
 
@@ -69,7 +71,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Afficher la première actualité
+    // Afficher le premier groupe d'actualités
     afficherSlide();
 
     // Démarrer le défilement automatique
