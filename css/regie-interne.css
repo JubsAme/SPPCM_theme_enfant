@@ -1,0 +1,174 @@
+@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+* {
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+html {
+    padding: 0;
+    margin: 0;
+}
+.skip-link {
+    display: none;
+}
+.site-title {
+    padding: 0;
+    margin: 0;
+}
+.site-main {
+    padding: 0;
+    margin: 0;
+}
+/**
+ * main.scss — Point d'entrée principal de la compilation Sass.
+ *
+ * C'est ici que les partiels .scss doivent être importés — jamais directement dans un
+ * template PHP ou ailleurs. Ce fichier ne doit contenir aucun style lui-même,
+ * uniquement des imports.
+ *
+ * Utiliser @use (pas @import, qui est déprécié) :
+ *   @use 'chemin/vers/nom-du-fichier';
+ *   → le fichier réel doit s'appeler _nom-du-fichier.scss (underscore au début, sans
+ *     l'extension ni le underscore dans l'import)
+ *
+ * Organisez votre dossier sass/ selon une structure qui répond aux besoins de votre
+ * projet. L'objectif est d'avoir une organisation claire et cohérente plutôt que 
+ * d'accumuler tous les fichiers .scss dans un seul dossier.
+ *
+ * L'ordre des imports ci-dessous a de l'importance : Sass (comme le CSS) applique les
+ * styles dans l'ordre où ils sont déclarés. En cas de conflit de spécificité égale,
+ * le dernier import gagne. Respecter l'ordre base → layout → components → pages.
+ *
+ * Tout fichier .scss créé mais jamais importé ici (directement ou via un autre partiel
+ * déjà importé) ne sera PAS compilé et n'aura aucun effet sur le site.
+ */
+
+/*# sourceMappingURL=main.css.map */
+/* Couleurs globales - Les variables de couleurs suivantes
+sont utilisées dans tout le site web. */
+
+.main-title-regie {
+    grid-area: mainTitleRegie;
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+}
+.main-title-finances {
+    grid-area: mainTitleFinances;
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+}
+
+.liste-documents-regie{
+    margin: 0;
+    padding: 0;
+    grid-area: documentsRegie;
+}
+.documents-pdf-regie {
+    margin: 0;
+    padding: 0;
+    grid-area: documentsPDFRegie;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+.documents-pdf-finances {
+    margin: 0;
+    padding: 0;
+    grid-area: documentsPDFFinances;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+.liste-documents-finances{
+    margin: 0;
+    padding: 0;
+    grid-area: documentsFinances;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+.zone-pdf {
+    align-items: center;
+    align-content: center;
+    margin: 0;
+    background-color: var(--brand-color);
+    border-radius: 0em 1.25em 0em 1.25em ;
+    height: 5em;
+}
+.zone-regie {
+    align-items: center;
+    align-content: center;
+    margin: 0;
+    background-color: var(--brand-color);
+    border-radius: 1.25em 0em 1.25em 0em;
+    height: 5em;
+}
+.zone-pdf h2 {
+    margin: 0;
+    justify-self: center;
+    padding: 0;
+
+    color: var(--text-color-contrast);
+}
+.zone-regie h3 {
+    margin: 0;
+    padding: 0;
+    padding-left: 1em;
+    padding-right: 1em;
+    color: var(--text-color-contrast);
+}
+.container-regie-interne {
+    display: grid;
+    gap: 1.25em 1.25em;
+    padding-left: 1.25em;
+    padding-right: 1.25em;
+    padding-bottom: 10em;
+    width: 100%;
+    /*grid-template-rows: 9em 9em 9em 9em;*/
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas: 
+    "mainTitleRegie mainTitleRegie mainTitleRegie mainTitleRegie"
+    "documentsPDFRegie documentsRegie documentsRegie documentsRegie"
+    "mainTitleFinances mainTitleFinances mainTitleFinances mainTitleFinances"
+    "documentsPDFFinances documentsFinances documentsFinances documentsFinances"
+    ;
+}
+@media (min-width: 768px) {
+    .container-regie-interne {
+        display: grid;
+        gap: 1.25em 1.25em;
+        padding-left: 1.25em;
+        padding-right: 1.25em;
+        width: 100%;
+        /*grid-template-rows: 9em 9em 9em 9em;*/
+        grid-template-columns: repeat(8, 1fr);
+        grid-template-areas: 
+        "mainTitleRegie mainTitleRegie mainTitleRegie mainTitleRegie mainTitleRegie . . ."
+        "documentsPDFRegie documentsRegie documentsRegie documentsRegie documentsRegie documentsRegie . ."
+        "mainTitleFinances mainTitleFinances mainTitleFinances mainTitleFinances . . . ."
+        "documentsPDFFinances documentsFinances documentsFinances documentsFinances documentsFinances documentsFinances . ."
+
+        ;
+    }
+}
+@media (min-width: 1024px) {
+    .container-regie-interne {
+        display: grid;
+        gap: 1.25em 1.25em;
+        padding-left: 1.25em;
+        padding-right: 1.25em;
+        width: 100%;
+        /*grid-template-rows: 9em 9em 9em 9em;*/
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-areas: 
+        ". mainTitleRegie mainTitleRegie mainTitleRegie mainTitleRegie mainTitleRegie . . . . . ."
+        ". documentsPDFRegie documentsRegie documentsRegie documentsRegie documentsRegie documentsRegie documentsRegie documentsRegie . . ."
+        ". mainTitleFinances mainTitleFinances mainTitleFinances mainTitleFinances . . . . . . ."
+        ". documentsPDFFinances documentsFinances documentsFinances documentsFinances documentsFinances documentsFinances documentsFinances documentsFinances . . ."
+
+        ;
+    }
+}
