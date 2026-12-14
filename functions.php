@@ -46,20 +46,80 @@ if (('front-page')) {
             get_stylesheet_directory() . '/css/front-page.css'
         )
     );
+    // CSS du footer
+    if (('footer')) {
+        wp_enqueue_style(
+            'underscores-child-convention',
+            get_stylesheet_directory_uri() . '/css/footer.css',
+            array('underscores-child-main'),
+            filemtime(
+                get_stylesheet_directory() . '/css/footer.css'
+            )
+        );
+    }
+    //CSS du credit
+    if (('credits')) {
+        wp_enqueue_style(
+            'underscores-child-credits',
+            get_stylesheet_directory_uri() . '/css/credits.css',
+            array('underscores-child-main'),
+            filemtime(
+                get_stylesheet_directory() . '/css/credits.css'
+            )
+        );
+    }
+    // CSS de la page front-page
+    if (('front-page')) {
+        wp_enqueue_style(
+            'underscores-child-front-page',
+            get_stylesheet_directory_uri() . '/css/front-page.css',
+            array('underscores-child-main'),
+            filemtime(
+                get_stylesheet_directory() . '/css/front-page.css'
+            )
+        );
+    }
 }
-// CSS de la page regie-interne
-if (('regie-interne')) {
+// CSS du template texte
+if (('template-textes')) {
 
     wp_enqueue_style(
-        'underscores-child-regie-interne',
-        get_stylesheet_directory_uri() . '/css/regie-interne.css',
+        'underscores-child-template-textes',
+        get_stylesheet_directory_uri() . '/css/template-textes.css',
         array('underscores-child-main'),
         filemtime(
-            get_stylesheet_directory() . '/css/regie-interne.css'
+            get_stylesheet_directory() . '/css/template-textes.css'
+        )
+    );
+}
+// CSS du convention collective
+if (('convention-collective')) {
+
+    wp_enqueue_style(
+        'underscores-child-convention-collective',
+        get_stylesheet_directory_uri() . '/css/convention-collective.css',
+        array('underscores-child-main'),
+        filemtime(
+            get_stylesheet_directory() . '/css/convention-collective.css'
         )
     );
 }
 add_action('wp_enqueue_scripts', 'underscores_child_assets');
+    // CSS de la page Infolettre
+    if (is_page('infolettre-accueil')) {
+
+        wp_enqueue_style(
+            'underscores-child-infolettre-accueil',
+            get_stylesheet_directory_uri() . '/css/infolettres.css',
+            array('underscores-child-main'),
+            filemtime(
+                get_stylesheet_directory() . '/css/infolettres.css'
+            )
+        );
+    }
+}
+add_action('wp_enqueue_scripts', 'underscores_child_assets');
+
 
 
 /**
@@ -84,11 +144,11 @@ function underscores_child_scripts()
         '1.0.0'
     );
     wp_enqueue_script(
-        'underscores-child-header-js',
-        get_stylesheet_directory_uri() . '/js/header.js',
-        array(),
-        '1.0.0',
-        true
+    'underscores-child-header',
+    get_stylesheet_directory_uri() . '/js/header.js',
+    array(),
+    '1.0.0',
+    true
     );
 }
 add_action('wp_enqueue_scripts', 'underscores_child_scripts');

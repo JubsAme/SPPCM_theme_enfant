@@ -1,3 +1,17 @@
+footer a {
+    font-size: var(--links-size-mobile);
+    font-weight: var(--links-weight);
+    color: var(--accent-color);
+}
+
+footer a:hover {
+    color: var(--accent-color-contrast);
+}
+
+footer a:visited {
+    color: var(--links-color-visited);
+}
+
 footer {
     background-color: var(--footer-background-color);
     color: var(--text-color-contrast);
@@ -18,7 +32,7 @@ footer {
     border-bottom-width: 66px;
     border-left-width: 0;
     border-color: transparent transparent var(--footer-background-color) transparent;
-    margin-top: -65.5px;
+    margin-top: -66px;
 }
 
 .triangle_contrast {
@@ -35,13 +49,14 @@ footer {
     padding : var(--footer-padding-mobile);
     display: grid;
     grid-template-columns: 100px 20px 100px 20px 100px 20px 100px;
-    grid-template-rows: 20px 70px 20px 210px 20px 320px 20px 100px 20px 120px 20px 32px 20px;
+    grid-template-rows: 20px 95px 20px 65px 20px 180px 20px 320px 20px 73px 20px 32px 20px;
 }
 
 footer h1 {
     grid-column: 1/8;
-    grid-row: 2/2;
+    grid-row: 4/4;
     padding : var(--footer-title-padding-mobile);
+    font-size: var(--title-size-mobile);
     margin : 0 0 0 0;
 }
 
@@ -50,13 +65,13 @@ footer h1 {
 }
 
 .footer_contact {
-    grid-row: 4/4;
+    grid-row: 6/6;
     grid-column: 1/7;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: space-between;
-    margin: 0 0 20px 0;
+    margin: 0 0 10px 0;
 }
 
 .footer_contact .footer_p {
@@ -65,7 +80,7 @@ footer h1 {
 
 #lien_footer {
     grid-column: 1/8;
-    grid-row: 6/6;
+    grid-row: 8/8;
     width: 100%;
     display: grid;
     grid-template-columns: 100px 20px 100px 20px 100px 20px 100px;
@@ -118,11 +133,12 @@ footer h1 {
 }
 
 #boutons_footer {
-    grid-column: 1/8;
-    grid-row: 8/8;
+    grid-row: 10/10;
+    grid-column: 1/7;
     display: grid;
-    grid-template-columns: 100px 20px 100px 20px 100px 20px 100px;
-    grid-template-rows: 90px;
+    grid-template-columns: 73px 20px 73px 20px 121px;
+    grid-template-rows: 73px;
+    margin-left: 76.5px;
 }
 
 .bouton_facebook {
@@ -141,33 +157,43 @@ footer h1 {
 }
 
 #boutons_footer .bouton_facebook img {
-    width : 90px; 
-    height : 90px;
+    width : 73px; 
+    height : 73px;
 }
 
 #boutons_footer .bouton_csn img {
-    width : 90px; 
-    height : 90px;
+    width : 73px; 
+    height : 73px;
+}
+
+#boutons_footer .bouton_fneeq {
+    width : 121px; 
+    height : 49px;
+    display: flex;
+    align-self: center;
 }
 
 #boutons_footer .bouton_fneeq img {
-    width : 220px; 
-    height : 90px;
+    width : 100%; 
+    height : 100%;
+    object-fit: contain;
 }
 
 .logo_sppcm {
-    grid-column: 1/8;
-    grid-row: 10/10;
-    display: grid;
-    grid-template-columns: 20vw 20px 20vw 20px 20vw 20px 20vw;
-    grid-template-rows: 100px 20px;
+    grid-row: 2/2;
+    grid-column: 1/7;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: var(--logo-width-footer-mobile);
+    height: var(--logo-height-footer-mobile);
+    margin-left: 50px;
 }
 
 .logo_sppcm img {
-    grid-column: 1/8;
-    grid-row: 1/1;
-    width: var(--logo-width-footer-mobile);
-    height: var(--logo-height-footer-mobile);
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .footer_credits {
@@ -177,17 +203,17 @@ footer h1 {
 }
 
 @media (min-width: 768px) {
-    a {
+    footer a {
         font-size: var(--links-size-tablet);
         font-weight: var(--links-weight);
         color: var(--accent-color);
     }
 
-    a:hover {
+    footer a:hover {
         color: var(--accent-color-contrast);
     }
 
-    a:visited {
+    footer a:visited {
         color: var(--links-color-visited);
     }
 
@@ -211,7 +237,7 @@ footer h1 {
         border-bottom-width: 66px;
         border-left-width: 0;
         border-color: transparent transparent var(--footer-background-color) transparent;
-        margin-top: -65.5px;
+        margin-top: -66px;
     }
 
     .triangle_contrast {
@@ -229,13 +255,14 @@ footer h1 {
         display: grid;
         flex-direction: column;
         grid-template-columns: 73px 20px 73px 20px 73px 20px 73px 20px 74px 20px 74px 20px 74px 20px 74px;
-        grid-template-rows: 20px 100px 20px 215px 20px 378px 20px 100px 20px 40px 20px;
+        grid-template-rows: 20px 94px 20px 100px 20px 205px 20px 378px 20px 73px 20px 40px 20px;
     }
 
     footer h1 {
         padding : var(--footer-title-padding-tablet);
+        font-size: var(--title-size-tablet);
         margin : 0 0 0 0;
-        grid-row: 2/2;
+        grid-row: 4/4;
         grid-column: 1/12;
     }
 
@@ -244,13 +271,13 @@ footer h1 {
     }
 
     .footer_contact {
-        grid-row: 4/4;
+        grid-row: 6/6;
         grid-column: 1/10;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: space-between;
-        margin: 0 0 30px 0;
+        margin: 0 0 20px 0;
     }
 
     .footer_contact .footer_p {
@@ -258,7 +285,7 @@ footer h1 {
     }
 
     #lien_footer {
-        grid-row: 6/6;
+        grid-row: 8/8;
         grid-column: 1/16;
         width: 100%;
         display: grid;
@@ -316,18 +343,16 @@ footer h1 {
     }
 
     #boutons_footer {
-        grid-row: 8/8;
-        grid-column: 1/8;
+        grid-row: 10/10;
+        grid-column: 5/12;
         display: grid;
-        flex-direction: column;
-        grid-template-columns: 73px 20px 73px 20px 73px 20px 73px;
-        grid-template-rows: 100px;
-        flex-direction: row;
-        align-items: center;
+        grid-template-columns: 73px 20px 73px 20px 121px;
+        grid-template-rows: 73px;
+        margin-left: 23.5px;
     }
 
     .bouton_facebook {
-        grid-column: 1/3;
+        grid-column: 1/1;
         grid-row: 1/1;
     }
 
@@ -337,7 +362,7 @@ footer h1 {
     }
 
     .bouton_fneeq {
-        grid-column: 5/8;
+        grid-column: 5/5;
         grid-row: 1/1;
     }
 
@@ -351,19 +376,28 @@ footer h1 {
         height : 73px;
     }
 
+    #boutons_footer .bouton_fneeq {
+        width : 121px; 
+        height : 53px;
+        display: flex;
+        align-self: center;
+    }
+
     #boutons_footer .bouton_fneeq img {
-        width : 180px; 
-        height : 73px;
+        width : 100%; 
+        height : 100%;
+        object-fit: contain;
     }
 
     .logo_sppcm {
-        grid-row: 8/8;
-        grid-column: 9/16;
+        grid-row: 2/2;
+        grid-column: 5/11;
         display: flex;
         flex-direction: row;
         justify-content: center;
         width: var(--logo-width-footer-tablet);
         height: var(--logo-height-footer-tablet);
+        margin-left: 0;
     }
 
     .logo_sppcm img {
@@ -373,40 +407,24 @@ footer h1 {
     }
 
     .footer_credits {
-        grid-row: 10/10;
+        grid-row: 12/12;
         grid-column: 1/8;
         margin : 0 0 0 0;
-    }
-
-    h1 {
-        font-size: var(--title-size-tablet);
-    }
-
-    h2 {
-        font-size: var(--subtitle-size-tablet);
-    }
-
-    /*p {
-        font-size: var(--p-size-tablet);
-    }*/
-
-    a {
-        font-size: var(--links-size-tablet);
     }
 }
 
 @media (min-width: 1024px) {
-    a {
+    footer a {
         font-size: var(--links-size-desktop);
         font-weight: var(--links-weight);
         color: var(--accent-color);
     }
 
-    a:hover {
+    footer a:hover {
         color: var(--accent-color-contrast);
     }
 
-    a:visited {
+    footer a:visited {
         color: var(--links-color-visited);
     }
 
@@ -430,7 +448,7 @@ footer h1 {
         border-bottom-width: 66px;
         border-left-width: 0;
         border-color: transparent transparent var(--footer-background-color) transparent;
-        margin-top: -65.5px;
+        margin-top: -66px;
     }
 
     .triangle_contrast {
@@ -448,11 +466,12 @@ footer h1 {
         display: grid;
         flex-direction: column;
         grid-template-columns: 64px 20px 63px 20px 64px 20px 64px 20px 63px 20px 64px 20px 64px 20px 63px 20px 64px 20px 64px 20px 63px 20px 64px;
-        grid-template-rows: 20px 100px 20px 250px 20px 202px 20px 50px 20px;
+        grid-template-rows: 20px 105px 20px 240px 20px 202px 20px 50px 20px;
     }
 
     footer h1 {
         padding : var(--footer-title-padding-desktop);
+        font-size: var(--title-size-desktop);
         margin : 0 0 0 0;
         grid-row: 2/2;
         grid-column: 1/14;
@@ -469,7 +488,7 @@ footer h1 {
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: space-between;
-        margin: 0 0 30px 0;
+        margin: 0 0 20px 0;
     }
 
     .footer_contact .footer_p {
@@ -539,30 +558,38 @@ footer h1 {
     }
 
     #boutons_footer {
-        grid-row: 2/2;
+        grid-row: 4/4;
         grid-column: 15/24;
         display: grid;
-        flex-direction: column;
-        grid-template-columns: 63px 20px 64px 20px 64px 20px 63px 20px 64px;
-        grid-template-rows: 100px;
-        flex-direction: row;
-        align-items: center;
+        grid-template-columns: 84px 20px 84px 20px 147px;
+        grid-template-rows: 84px;
+        margin-left: 21.5px;
     }
 
     .bouton_facebook {
-        grid-column: 1/3;
+        grid-column: 1/1;
         grid-row: 1/1;
     }
 
     .bouton_csn {
-        grid-column: 3/6;
+        grid-column: 3/3;
         grid-row: 1/1;
-        margin-left: 30px;
     }
 
     .bouton_fneeq {
-        grid-column: 6/10;
+        grid-column: 5/5;
         grid-row: 1/1;
+    }
+
+    #bouton_footer a {
+        width : 84px; 
+        height : 84px;
+    }
+
+    #boutons_footer .bouton_facebook {
+        display: flex;
+        align-self: center;
+        justify-content: flex-end;
     }
 
     #boutons_footer .bouton_facebook img {
@@ -570,18 +597,31 @@ footer h1 {
         height : 84px;
     }
 
+    #boutons_footer .bouton_csn {
+        display: flex;
+        align-self: center;
+    }
+
     #boutons_footer .bouton_csn img {
         width : 84px; 
         height : 84px;
     }
 
+    #boutons_footer .bouton_fneeq {
+        width : 147px; 
+        height : 83px;
+        display: flex;
+        align-self: center;
+    }
+
     #boutons_footer .bouton_fneeq img {
-        width : 180px; 
-        height : 84px;
+        width : 100%; 
+        height : 100%;
+        object-fit: contain;
     }
 
     .logo_sppcm {
-        grid-row: 4/4;
+        grid-row: 2/2;
         grid-column: 15/24;
         display: flex;
         flex-direction: row;
@@ -601,36 +641,20 @@ footer h1 {
         grid-column: 1/11;
         margin : 0 0 0 0;
     }
-
-    h1 {
-        font-size: var(--title-size-desktop);
-    }
-
-    h2 {
-        font-size: var(--subtitle-size-desktop);
-    }
-
-    /*p{
-        font-size: var(--p-size-desktop);
-    }*/
-
-    a {
-        font-size: var(--links-size-desktop);
-    }
 }
 
 @media (min-width: 1440px) {
-    a {
+    footer a {
         font-size: var(--links-size-desktop);
         font-weight: var(--links-weight);
         color: var(--accent-color);
     }
 
-    a:hover {
+    footer a:hover {
         color: var(--accent-color-contrast);
     }
 
-    a:visited {
+    footer a:visited {
         color: var(--links-color-visited);
     }
 
@@ -654,7 +678,7 @@ footer h1 {
         border-bottom-width: 66px;
         border-left-width: 0;
         border-color: transparent transparent var(--footer-background-color) transparent;
-        margin-top: -65.5px;
+        margin-top: -66px;
     }
 
     .triangle_contrast {
@@ -662,7 +686,7 @@ footer h1 {
         width: 100%;
         height: 0;
         border-style: solid;
-        border-width: 33px 51vw 33px 0;
+        border-width: 34px 51vw 33px 0;
         border-color: transparent var(--accent-color) transparent transparent;
     }
 
@@ -672,12 +696,12 @@ footer h1 {
         display: grid;
         flex-direction: column;
         grid-template-columns: 98px 20px 98px 20px 98px 20px 98px 20px 98px 20px 98px 20px 98px 20px 98px 20px 98px 20px 98px 20px 98px 20px 98px;
-        grid-template-rows: 20px 100px 20px 250px 20px 202px 20px 50px 20px;
+        grid-template-rows: 20px 119px 20px 250px 20px 202px 20px 50px 20px;
     }
 
     footer h1 {
         padding : var(--footer-title-padding-desktop);
-        margin : 0 0 0 0;
+        margin : 20px 0 0 0;
         grid-row: 2/2;
         grid-column: 1/10;
     }
@@ -763,14 +787,12 @@ footer h1 {
     }
 
     #boutons_footer {
-        grid-row: 2/2;
+        grid-row: 4/4;
         grid-column: 17/24;
         display: grid;
-        flex-direction: column;
-        grid-template-columns: 98px 20px 98px 20px 98px 20px 98px;
-        grid-template-rows: 100px;
-        flex-direction: row;
-        align-items: end;
+        grid-template-columns: 94px 20px 94px 20px 168px;
+        grid-template-rows: 94px;
+        margin-left: 28px;
     }
 
     .bouton_facebook {
@@ -785,8 +807,13 @@ footer h1 {
     }
 
     .bouton_fneeq {
-        grid-column: 5/8;
+        grid-column: 5/5;
         grid-row: 1/1;
+    }
+
+    #boutons_footer a {
+        width : 94px; 
+        height : 94px;
     }
 
     #boutons_footer .bouton_facebook img {
@@ -799,20 +826,26 @@ footer h1 {
         height : 94px;
     }
 
+    #boutons_footer .bouton_fneeq {
+        width : 168px; 
+        height : 68px;
+        display: flex;
+        align-self: center;
+        justify-self: flex-end;
+    }
+
     #boutons_footer .bouton_fneeq img {
-        width : 215px; 
-        height : 94px;
+        width : 100%; 
+        height : 100%;
+        object-fit: contain;
     }
 
     .logo_sppcm {
-        grid-row: 4/4;
+        grid-row: 2/2;
         grid-column: 17/24;
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
         width: var(--logo-width-footer-desktop2);
         height: var(--logo-height-footer-desktop2);
-        margin: -15px 0 0 0;
+        margin: 0 0 0 0;
     }
 
     .logo_sppcm img {
@@ -825,21 +858,5 @@ footer h1 {
         grid-row: 8/8;
         grid-column: 1/11;
         margin : 0 0 0 0;
-    }
-
-    h1 {
-        font-size: var(--title-size-desktop);
-    }
-
-    h2 {
-        font-size: var(--subtitle-size-desktop);
-    }
-
-    /*p{
-        font-size: var(--p-size-desktop);
-    }*/
-
-    a {
-        font-size: var(--links-size-desktop);
     }
 }
