@@ -1,6 +1,18 @@
 <?php
 
 /**
+ * Vrai pour la page « Comité exécutif » : la page /a-propos/ ou l'évènement
+ * /evenement/comite-executif-63/ (ou tout contenu qui utilise le modèle « Comité exécutif »).
+ */
+function underscores_child_est_page_comite()
+{
+    if (is_page('a-propos') || is_page_template('template-comite.php')) {
+        return true;
+    }
+    return is_singular('evenement') && 'comite-executif-63' === get_post_field('post_name', get_queried_object_id());
+}
+
+/**
  * Charge les styles du thème parent et du thème enfant.
  */
 function underscores_child_assets()
@@ -34,6 +46,16 @@ function underscores_child_assets()
         array('underscores-child-main'),
         filemtime(get_stylesheet_directory() . '/css/header.css')
     );
+
+    // CSS de la page « Comité exécutif »
+    if (underscores_child_est_page_comite()) {
+        wp_enqueue_style(
+            'underscores-child-comite',
+            get_stylesheet_directory_uri() . '/css/comite.css',
+            array('underscores-child-main'),
+            filemtime(get_stylesheet_directory() . '/css/comite.css')
+        );
+    }
 }
 // CSS de la page front-page
 if (('front-page')) {
@@ -60,25 +82,6 @@ if (('template-textes')) {
     );
 }
 add_action('wp_enqueue_scripts', 'underscores_child_assets');
-
-
-// Mise en page de la page « Comité exécutif » (lit le contenu de l'éditeur).
-require_once get_stylesheet_directory() . '/inc/comite-contenu.php';
-/**
- * Charge le CSS de la page « Comité exécutif » uniquement sur les pages qui utilisent ce modèle.
- */
-function underscores_child_comite_assets()
-{
-    if (is_page_template('template-comite.php')) {
-        wp_enqueue_style(
-            'underscores-child-comite',
-            get_stylesheet_directory_uri() . '/css/comite.css',
-            array('underscores-child-main'),
-            filemtime(get_stylesheet_directory() . '/css/comite.css')
-        );
-    }
-}
-add_action('wp_enqueue_scripts', 'underscores_child_comite_assets');
 
 
 
@@ -137,3 +140,20 @@ function underscores_child_scripts() {
 }
 add_action( 'wp_enqueue_scripts', 'underscores_child_scripts' );
 */
+
+
+/**
+ * Page « Comité exécutif » : impose le gabarit template-comite.php,
+ * même si un autre modèle (ex. « Page texte ») est sélectionné dans l'éditeur.
+ */
+function underscores_child_template_comite($template)
+{
+    if (underscores_child_est_page_comite()) {
+        $gabarit = locate_template('template-comite.php');
+        if ($gabarit) {
+            return $gabarit;
+        }
+    }
+    return $template;
+}
+add_filter('template_include', 'underscores_child_template_comite', 99);

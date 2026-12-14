@@ -8,6 +8,9 @@
  * stylée par css/comite.css (mobile, tablette, bureau).
  *
  * Règles de lecture d'une ligne :
+ * Le titre de la page (h1) est affiché par le gabarit ; le premier texte placé
+ * avant le tableau (ex. « Comité exécutif 2025-2026 ») devient le sous-titre.
+ *
  *  - 1re image            → photo
  *  - 1er paragraphe       → nom et fonction (« Nom, fonction »)
  *  - 2e paragraphe        → discipline (texte rouge) s'il est en italique ou court
@@ -189,7 +192,7 @@ function sppcm_comite_rendre($html)
 
     $sortie = '';
     if ('' !== $titre) {
-        $sortie .= '<h1 class="comite__titre">' . esc_html($titre) . '</h1>';
+        $sortie .= '<p class="comite__sous-titre">' . esc_html($titre) . '</p>';
     }
     if ('' !== $intro) {
         $sortie .= '<div class="comite__intro">' . wp_kses_post($intro) . '</div>';

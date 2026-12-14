@@ -2,24 +2,38 @@
 /**
  * Template Name: Comité exécutif
  *
- * Page des membres du comité exécutif. Le contenu reste modifiable dans
- * l'éditeur de la page (tableau photo | texte) ; la mise en page des cartes
- * est faite par inc/comite-contenu.php et css/comite.css.
+ * Page « Comité exécutif » : le contenu reste dans l'éditeur WordPress
+ * (tableau photo | texte). Chaque ligne du tableau devient une carte « membre »
+ * mise en forme par css/comite.css (mobile, tablette, bureau).
  *
  * @package Underscores
  */
 
+require_once get_theme_file_path('inc/comite-contenu.php');
+
 get_header();
 ?>
 
-<main id="primary" class="site-main page-comite">
+<main id="primary" class="site-main">
+    <!-- template-comite.php chargé -->
 
-    <?php
-    while (have_posts()) :
-        the_post();
-        echo sppcm_comite_rendre(apply_filters('the_content', get_the_content())); // phpcs:ignore WordPress.Security.EscapeOutput
-    endwhile;
-    ?>
+    <div class="comite">
+
+        <?php while (have_posts()) : the_post(); ?>
+
+            <h1 class="comite__titre"><?php the_title(); ?></h1>
+
+            <?php
+            // Contenu de l'éditeur, avec les filtres habituels de WordPress, puis mise en cartes.
+            $contenu = apply_filters('the_content', get_the_content());
+            $rendu   = sppcm_comite_rendre($contenu);
+            echo '<!-- comite : ' . substr_count($rendu, 'class="membre"') . ' membre(s) trouvé(s) -->';
+            echo $rendu; // phpcs:ignore WordPress.Security.EscapeOutput
+            ?>
+
+        <?php endwhile; ?>
+
+    </div>
 
 </main>
 
