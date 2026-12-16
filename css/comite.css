@@ -303,7 +303,7 @@
 
     .membre__texte {
         font-size: 1.125rem;
-        max-width: 70ch;
+        
     }
 
     /* Membre sans carte : le nom reste lisible sur son propre fond arrondi */
