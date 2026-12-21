@@ -165,7 +165,7 @@ sont utilisées dans tout le site web. */
         grid-template-columns: repeat(12, 1fr);
         grid-template-areas: 
         " . mainTitleRegie mainTitleRegie mainTitleRegie mainTitleRegie mainTitleRegie . . . . . ."
-        ". . documentsPDFRegie documentsRegie documentsRegie documentsRegie documentsRegie documentsRegie documentsRegie documentsRegie . ."
+        ". documentsPDFRegie documentsRegie documentsRegie documentsRegie documentsRegie documentsRegie documentsRegie documentsRegie . . ."
         ". mainTitleFinances mainTitleFinances mainTitleFinances mainTitleFinances . . . . . . ."
         ". documentsPDFFinances documentsFinances documentsFinances documentsFinances documentsFinances documentsFinances documentsFinances documentsFinances . . ."
 
