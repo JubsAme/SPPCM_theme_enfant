@@ -1,0 +1,9 @@
+{
+    "editor.quickSuggestionsDelay": 10,
+    "editor.quickSuggestions": {
+        "other": "offWhenInlineCompletions",
+        "comments": "off",
+        "strings": "off"
+    },
+    "editor.hover.enabled": "off"
+}
