@@ -79,6 +79,17 @@ if (('front-page')) {
             )
         );
     }
+        // CSS de l'animation de scroll
+    if (('front-page')) {
+        wp_enqueue_style(
+            'underscores-child-animations-css',
+            get_stylesheet_directory_uri() . '/css/animations.css',
+            array('underscores-child-main'),
+            filemtime(
+                get_stylesheet_directory() . '/css/animations.css'
+            )
+        );
+    }
 }
 // CSS de la page regie-interne
 if (('front-page')) {
@@ -156,6 +167,13 @@ function underscores_child_scripts()
     wp_enqueue_script(
         'underscores-child-header',
         get_stylesheet_directory_uri() . '/js/header.js',
+        array(),
+        '1.0.0',
+        true
+    );
+        wp_enqueue_script(
+        'underscores-child-animations-js',
+        get_stylesheet_directory_uri() . '/js/animations.js',
         array(),
         '1.0.0',
         true

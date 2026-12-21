@@ -26,7 +26,7 @@
     /* TITRE DE LA SECTION */
 
     .titre-section-bleue {
-        font-size: 18px;
+        font-size: var(--subtitle-size-mobile);
         font-weight: 700;
         color: #FFFFFF;
         margin: 0 0 15px;
@@ -36,7 +36,7 @@
     /* TEXTE DE LA SECTION */
 
     .texte-section-bleue {
-        font-size: 14px;
+        font-size: var(--p-size-mobile);
         line-height: 1.5;
         color: #FFFFFF;
     }
@@ -94,7 +94,7 @@
 /* TITRE DE LA SECTION */
 
 .titre-section-rouge {
-    font-size: 18px;
+    font-size: var(--subtitle-size-mobile);
     font-weight: 700;
     color: #191919;
     text-align: center;
@@ -105,7 +105,7 @@
 /* TEXTE DE LA SECTION */
 
 .texte-section-rouge {
-    font-size: 14px;
+    font-size: var(--p-size-mobile);
     line-height: 1.5;
     color: #191919;
     text-align: center;
@@ -135,4 +135,88 @@
 .texte-section-rouge ol {
     padding-left: 20px;
     margin-bottom: 15px;
+}
+@media (min-width: 768px) {
+.titre-section-bleue{
+font-size: var(--subtitle-size-tablet);
+}
+.titre-section-rouge{
+font-size: var(--subtitle-size-tablet);
+}
+.texte-section-bleue{
+font-size: var(--p-size-tablet);
+}
+.texte-section-rouge{
+font-size: var(--p-size-tablet);
+}
+}
+
+@media (min-width: 1024px){
+.titre-section-bleue{
+font-size: var(--subtitle-size-tablet);
+}
+.titre-section-rouge{
+font-size: var(--subtitle-size-tablet);
+}
+.texte-section-bleue{
+font-size: var(--p-size-desktop);
+}
+.texte-section-rouge{
+font-size: var(--p-size-desktop);
+}
+}
+/* ========================================
+   MOBILE — 4 COLONNES
+======================================== */
+
+#contenuTexte {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    padding: 0 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.titre-page,
+.section-bleue,
+.section-rouge {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+/* ========================================
+   TABLETTE — 8 COLONNES
+======================================== */
+
+@media (min-width: 768px) {
+
+    #contenuTexte {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        padding: 50px 20px 0;
+    }
+
+    .titre-page,
+    .section-bleue,
+    .section-rouge {
+        grid-column: 1 / 9;
+    }
+}
+
+/* ========================================
+   DESKTOP — 12 COLONNES
+======================================== */
+
+@media (min-width: 1024px) {
+
+    #contenuTexte {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        padding: 50px 20px 0;
+    }
+
+    .titre-page,
+    .section-bleue,
+    .section-rouge {
+        grid-column: 2 / 12;
+    }
 }

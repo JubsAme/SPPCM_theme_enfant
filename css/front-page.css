@@ -9,6 +9,15 @@ html {
     padding: 0;
     margin: 0;
 }
+.common-links a {
+    color: inherit;
+    text-decoration: none;
+    font: inherit;
+}
+
+.common-links a:visited {
+    color: inherit;
+}
 .skip-link {
     display: none;
 }
@@ -143,6 +152,10 @@ sont utilisées dans tout le site web. */
     grid-area: mainLisez;
     margin: 0;
     padding: 0;
+    display: flex;
+    flex-direction: row;
+    white-space: nowrap;
+    gap: 0.25em;
 }
 
 .main-infolettrelinks {
@@ -315,8 +328,16 @@ sont utilisées dans tout le site web. */
     align-content: center;
     padding: 30px;
     background-color: var(--brand-color);
-    border-radius: 20px 0px 20px 0px;
     height: 5em;
+}
+/* Bouton Infolettre */
+.main-info {
+    border-radius: 0 1.25rem 0 1.25rem;
+}
+
+/* Bouton 26 - 27 */
+.main-lettre {
+    border-radius: 1.25rem 0 1.25rem 0;
 }
 .div-texte-front-page {
     /* background-image: url("B_vG6wHs-8N2ok.jpg"); */
