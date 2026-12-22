@@ -16,7 +16,7 @@
 get_header();
 ?>
 <main id="primary" class="site-main">
-	<div class="container">
+	<div class="container apparition-scroll">
 			<h1 class="main-title"><span class="text-rouge-titre">Qui</span><span> sommes-nous?</span></h1>
 			<p class="main-p1">
 				Le syndicat des professeures et professeurs du Collège de Maisonneuve (SPPCM) a pour objectifs l’étude,
@@ -27,18 +27,29 @@ get_header();
 				Le SPPCM regroupe plus de 630 membres. Fondé le 7 mars 1968, il est affilié à la fédération nationale des enseignantes et enseignants du Québec (FNEEQ),
 				elle-même membre (ou filiale) de la Confédération des syndicats nationaux (CSN).
 			</p>
-			<p class="main-p3 common-links"><span>Notre</span><span class="blue-links"> structure </span><span>en détails-></span></p>
+			<p class="main-p3 common-links">
+				<a href="<?php echo esc_url(get_permalink(40)); ?>">
+        <span>Notre</span>
+        <span class="blue-links"> structure </span>
+        <span>en détails-></span>
+    </a>
+			</p>
 	</div>
 	<div id="fond-contrast" class="container2">
-		<h1 class="main-title">Actualité</h1>
-		<p class="main-actualitelinks common-links"><span>Toutes les</span><span class="blue-links"> actualités-></span></p>
-		<div class="main-bigActualiteImage text-dark">
+		<h1 class="main-title apparition-scroll">Actualités</h1>
+		<p class="main-actualitelinks common-links apparition-scroll">
+			<a href="<?php echo esc_url(get_category_link(196)); ?>">	
+			<span>Toutes les</span>
+			<span class="blue-links"> actualités-></span>
+			</a>
+		</p>
+
+<div class="main-bigActualiteImage text-dark">
 
     <?php
-    // Récupérer les trois dernières actualités
     $args = array(
         'post_type'      => 'post',
-        'posts_per_page' => 3,
+        'posts_per_page' => 9,
         'post_status'    => 'publish',
         'orderby'        => 'date',
         'order'          => 'DESC'
@@ -49,33 +60,27 @@ get_header();
 
     <?php if ($actualites->have_posts()) : ?>
 
-        <div class="carousel-actualites">
+        <div class="carousel-actualites apparition-scroll">
 
             <div class="carousel-piste">
 
-                <?php while ($actualites->have_posts()) :
-                    $actualites->the_post(); ?>
+                <?php
+                $compteur = 0;
+
+                while ($actualites->have_posts()) :
+                    $actualites->the_post();
+                ?>
+
+                    <!-- Ouvrir un groupe toutes les 3 actualités -->
+                    <?php if ($compteur % 3 === 0) : ?>
+                        <div class="carousel-groupe">
+                    <?php endif; ?>
 
                     <article class="carousel-slide">
-
-                        <!-- Image -->
-                        <div class="carousel-image">
-
-                            <?php if (has_post_thumbnail()) : ?>
-
-                                <?php the_post_thumbnail('large'); ?>
-
-                            <?php endif; ?>
-
-                        </div>
-
-                        <!-- Contenu -->
+											<div class='OffsetCouleur-carousel-slide'>
                         <div class="carousel-contenu">
-
-                            <!-- Titre -->
                             <h2><?php the_title(); ?></h2>
 
-                            <!-- Mini description -->
                             <p>
                                 <?php echo esc_html(
                                     wp_trim_words(get_the_excerpt(), 20)
@@ -83,28 +88,42 @@ get_header();
                             </p>
 
                         </div>
-
+											</div>
                     </article>
+
+                    <?php $compteur++; ?>
+
+                    <!-- Fermer le groupe après 3 actualités -->
+                    <?php if (
+                        $compteur % 3 === 0 ||
+                        $compteur === $actualites->post_count
+                    ) : ?>
+                        </div>
+                    <?php endif; ?>
 
                 <?php endwhile; ?>
 
             </div>
 
             <!-- Pastilles de navigation -->
-<div class="carousel-navigation">
+            <div class="carousel-navigation">
 
-    <?php for ($i = 0; $i < $actualites->post_count; $i++) : ?>
+                <?php
+                $nombreGroupes = ceil($actualites->post_count / 3);
 
-        <button
-            type="button"
-            class="carousel-pastille <?php echo $i === 0 ? 'active' : ''; ?>"
-            aria-label="Actualité <?php echo $i + 1; ?>"
-            aria-current="<?php echo $i === 0 ? 'true' : 'false'; ?>">
-        </button>
+                for ($i = 0; $i < $nombreGroupes; $i++) :
+                ?>
 
-    <?php endfor; ?>
+                    <button
+                        type="button"
+                        class="carousel-pastille <?php echo $i === 0 ? 'active' : ''; ?>"
+                        aria-label="Groupe <?php echo $i + 1; ?>"
+                        aria-current="<?php echo $i === 0 ? 'true' : 'false'; ?>">
+                    </button>
 
-</div>
+                <?php endfor; ?>
+
+            </div>
 
         </div>
 
@@ -113,28 +132,45 @@ get_header();
     <?php wp_reset_postdata(); ?>
 
 </div>
-		<h1 class="main-lisez">Lisez notre</h1>
-		<h1 class="main-infolettre text-rouge-titre ">infolettre</h1>
-		<div class="div-bg-red main-info">
+		<h1 class="main-lisez apparition-scroll">
+    	<span>Lisez notre</span>
+    	<span class="text-rouge-titre">infolettre</span>
+		</h1>
+		<div class="div-bg-red main-info apparition-scroll">
 			<p class="text-button">Infolettre</p>
 		</div>
-		<div class="div-bg-red main-lettre">
+		<div class="div-bg-red main-lettre apparition-scroll">
 			<p class="text-button"> 26 - 27</p>
 		</div>
-		<p class="main-infolettrelinks common-links"><span>Toutes les</span><span class="blue-links"> Infolettres-></span></p>
-		<div class="main-tinyInfolettreImage"></div>
+		<p class="main-infolettrelinks common-links apparition-scroll">
+			<a href="<?php echo esc_url(get_permalink(5569)); ?>">
+			<span>Toutes les</span>
+			<span class="blue-links"> Infolettres-></span>
+			</a>
+		</p>
+		<div class="main-tinyInfolettreImage apparition-scroll"></div>
 	</div>
-	<div id="" class="container3">
+	<div id="" class="container3 apparition-scroll">
 		<h1 class="main-title"><span>À</span><span class="text-rouge-titre"> votre</span><span> service</span></h1>
 		<div class="imgC3"><img></div>
 		<p class="main-p1">La convention collective définit les détails de l’entente entre vous et votre employeur.</p>
-		<p class="main-p3 common-links lien-collection "><span><span>Consulter la</span><span class="blue-links"> convention-></span></span></p>
+		<p class="main-p3 common-links lien-collection ">
+			<a href="<?php echo esc_url(get_permalink(3738)); ?>">
+			<span>Consulter la</span>
+			<span class="blue-links"> convention-></span>
+			</a>
+		</p>
 
 	</div>
-	<div id="" class="container4">
+	<div id="" class="container4 apparition-scroll">
 		<h1 class="main-title"><span class="text-rouge-titre">Avantages</span><span> sociaux</span></h1>
 		<p class="main-p1">Votre adhésion au SPPCM vous donne droit à certains avantages sociaux.</p>
-		<p class="main-p2 common-links"><span><span>Consulter les</span><span class="blue-links"> avantages sociaux-></span></span></p>
+		<p class="main-p2 common-links">
+			<a href="<?php echo esc_url(get_permalink(2422)); ?>">
+			<span>Consulter les</span>
+			<span class="blue-links"> avantages sociaux-></span>
+			</a>
+	</p>
 
 	</div>
 

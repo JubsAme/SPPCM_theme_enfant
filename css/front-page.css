@@ -9,6 +9,15 @@ html {
     padding: 0;
     margin: 0;
 }
+.common-links a {
+    color: inherit;
+    text-decoration: none;
+    font: inherit;
+}
+
+.common-links a:visited {
+    color: inherit;
+}
 .skip-link {
     display: none;
 }
@@ -143,6 +152,10 @@ sont utilisées dans tout le site web. */
     grid-area: mainLisez;
     margin: 0;
     padding: 0;
+    display: flex;
+    flex-direction: row;
+    white-space: nowrap;
+    gap: 0.25em;
 }
 
 .main-infolettrelinks {
@@ -154,11 +167,8 @@ sont utilisées dans tout le site web. */
     border-radius: 20px 0px 20px 0px;
 }
 .main-bigActualiteImage {
-    background-color: var(--background-color);
     grid-area: bigActualiteImage;
     height: fit-content;
-    border-radius: 20px 0px 20px 0px;
-    overflow: hidden;
     width: 100%;
     min-width: 0;
 }
@@ -170,17 +180,41 @@ sont utilisées dans tout le site web. */
 
 .carousel-piste {
     display: flex;
-    flex-direction: row;
     flex-wrap: nowrap;
     width: 100%;
     transition: transform 0.5s ease-in-out;
 }
 
 .carousel-slide {
-    flex: 0 0 100%;
+    width: 100%;
+    height: auto;
     min-width: 0;
     box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 20px 0px 20px 0px;
+    background-color: var(--brand-color);
 }
+.OffsetCouleur-carousel-slide{
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    border-radius: 0px 60px 0px 60px;
+    background-color: var(--background-color);
+    z-index:2;
+}
+.carousel-groupe{
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    box-sizing: border-box;
+}
+.carousel-contenu h2 {
+    font-size: var(--subtitle-size-mobile);
+}
+
 /*NAVIGATION DU CARROUSEL*/
 
 .carousel-navigation {
@@ -294,8 +328,16 @@ sont utilisées dans tout le site web. */
     align-content: center;
     padding: 30px;
     background-color: var(--brand-color);
-    border-radius: 20px 0px 20px 0px;
     height: 5em;
+}
+/* Bouton Infolettre */
+.main-info {
+    border-radius: 0 1.25rem 0 1.25rem;
+}
+
+/* Bouton 26 - 27 */
+.main-lettre {
+    border-radius: 1.25rem 0 1.25rem 0;
 }
 .div-texte-front-page {
     /* background-image: url("B_vG6wHs-8N2ok.jpg"); */
@@ -322,7 +364,7 @@ a {
     .imgC3 {
     background-image: url('../images/n_TR4_o22WBG1o.jpg');
     grid-area: imgC3;
-    height: 800px;
+    height: 500px;
     }
     .text-button{
         font-size: var(--button-text-size-tablet);
@@ -366,6 +408,7 @@ a {
         ;
     }
     .container3 {
+        white-space: none;
         padding-top: 50px;
         display: grid;
         padding-left: 20px;
@@ -394,17 +437,30 @@ a {
     
         ;
     }
+    .carousel-groupe{
+        grid-template-columns: 1fr;
+    }
+        .carousel-contenu h2 {
+        font-size: var(--subtitle-size-mobile);
+    }
 }
 @media (min-width: 1024px) {
-    /* header{}*/
-        .carousel-image {
-        height: 500px;
+    .main-bigActualiteImage
+    {
+        width: 100%;
     }
-
     .carousel-contenu h2 {
-        font-size: var(--subtitle-size-desktop);
+        margin-bottom: 15px;
+        line-height: 2.25rem;
+        /*changer le size des texts pour mieux fit le tout dans le design.*/
+        font-size: var(--subtitle-size-tablet);
     }
-
+    .carousel-contenu{
+        padding-top: 20px;
+        padding-right: 20px;
+        padding-left: 20px;
+        overflow-wrap: anywhere;
+    }
     .carousel-contenu p {
         font-size: var(--p-size-desktop);
     }
@@ -414,7 +470,7 @@ a {
     .imgC3 {
     background-image: url('../images/n_TR4_o22WBG1o.jpg');
     grid-area: imgC3;
-    height: 1600px;
+    height: 550px;
     }
     .text-button{
         font-size: var(--button-text-size-desktop);
@@ -468,8 +524,11 @@ a {
         grid-template-columns: repeat(12, minmax(0, 1fr));
         grid-template-areas: 
         ". mainTitle mainTitle mainTitle mainTitle mainTitle . . . . . ."
-        ". imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 imgC3 ."
-        ". p1 p1 p1 p1 p1 . p3 p3 p3 p3 ."
+        ". imgC3 imgC3 imgC3 imgC3 imgC3 . p1 p1 p1 p1 ."
+        ". imgC3 imgC3 imgC3 imgC3 imgC3 p3 p3 p3 p3 . ."
+        ". imgC3 imgC3 imgC3 imgC3 imgC3 . . . . . ."
+        ". imgC3 imgC3 imgC3 imgC3 imgC3 . . . . . ."
+        ". imgC3 imgC3 imgC3 imgC3 imgC3 . . . . . ."
         ;
     }
     .container4 {
@@ -487,5 +546,8 @@ a {
         ". p2 p2 p2 p2 . . . . . . ."
     
         ;
+    }
+    .carousel-groupe {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     }
