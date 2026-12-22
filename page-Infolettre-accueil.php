@@ -25,7 +25,7 @@ get_header();
                             <a class="btn-infolettres titre" href=" #<?php the_title(); ?> ">
                                 <?php echo get_field('titre'); ?>
                             </a>
-                            <a class="btn-infolettres label" href=" <?php the_title(); ?> ">
+                            <a class="btn-infolettres label" href=" #<?php the_title(); ?> ">
                                 <?php echo get_field('label'); ?>
                             </a>
                         </li>

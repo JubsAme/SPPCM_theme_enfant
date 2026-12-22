@@ -88,8 +88,11 @@ li:hover .btn-infolettres {
 .contenu {
   grid-column: 1 / 5;
   min-width: 0;
+  
 }
-
+::-webkit-scrollbar{
+  display: none;
+}
 .contenu div {
   min-width: 0;
 }
