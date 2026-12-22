@@ -73,7 +73,7 @@ sont utilisées dans tout le site web. */
     font-weight: bold;
     text-decoration: underline;
     text-decoration-color: var(--accent-color);
-    text-decoration-thickness: 3px;
+    text-decoration-thickness: 0.1875rem;
 }
 .text-button {
     font-size: var(--button-text-size-mobile);
@@ -104,9 +104,9 @@ sont utilisées dans tout le site web. */
 }
 .container {
     display: grid;
-    gap: 20px 20px;
-    padding-left: 20px;
-    padding-right: 20px;
+    gap: 1.25rem 1.25rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
     width: 100%;
     /*grid-template-rows: 9em 9em 9em 9em;*/
     grid-template-columns: repeat(4, 1fr);
@@ -154,8 +154,18 @@ sont utilisées dans tout le site web. */
     padding: 0;
     display: flex;
     flex-direction: row;
-    white-space: nowrap;
+    flex-wrap: wrap;
+    white-space: normal;
     gap: 0.25em;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.main-lisez span {
+    white-space: normal;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .main-infolettrelinks {
@@ -164,7 +174,7 @@ sont utilisées dans tout le site web. */
 .main-tinyInfolettreImage {
     background-color: black;
     grid-area: tinyInfolettreImage;
-    border-radius: 20px 0px 20px 0px;
+    border-radius: 1.25rem 0 1.25rem 0;
 }
 .main-bigActualiteImage {
     grid-area: bigActualiteImage;
@@ -191,14 +201,14 @@ sont utilisées dans tout le site web. */
     min-width: 0;
     box-sizing: border-box;
     overflow: hidden;
-    border-radius: 20px 0px 20px 0px;
+    border-radius: 1.25rem 0 1.25rem 0;
     background-color: var(--brand-color);
 }
 .OffsetCouleur-carousel-slide{
     width: 100%;
     height: 100%;
     min-width: 0;
-    border-radius: 0px 60px 0px 60px;
+    border-radius: 0 3.75rem 0 3.75rem;
     background-color: var(--background-color);
     z-index:2;
 }
@@ -208,7 +218,7 @@ sont utilisées dans tout le site web. */
     min-width: 0;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 1.25rem;
     box-sizing: border-box;
 }
 .carousel-contenu h2 {
@@ -221,15 +231,15 @@ sont utilisées dans tout le site web. */
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 12px;
-    padding: 20px 0;
+    gap: 0.75rem;
+    padding: 1.25rem 0;
 }
 
 /*PASTILLES*/
 
 .carousel-pastille {
-    width: 14px;
-    height: 14px;
+    width: 0.875rem;
+    height: 0.875rem;
     padding: 0;
     border: none;
     border-radius: 50%;
@@ -256,11 +266,11 @@ sont utilisées dans tout le site web. */
 
 }
 .container2 {
-        padding-top: 50px;
+        padding-top: 3.125rem;
     display: grid;
-    gap: 20px 20px;
-    padding-left: 20px;
-    padding-right: 20px;
+    gap: 1.25rem 1.25rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
     width: 100%;
     grid-template-columns: repeat(4, 1fr);
     grid-template-areas: 
@@ -278,7 +288,7 @@ sont utilisées dans tout le site web. */
 .imgC3 {
     background-image: url('../images/n_TR4_o22WBG1o.jpg');
     grid-area: imgC3;
-    height: 400px;
+    height: 25rem;
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -288,12 +298,12 @@ sont utilisées dans tout le site web. */
     flex-direction: row;
 }
 .container3 {
-    padding-top: 50px;
-    padding-top: 50px;
+    padding-top: 3.125rem;
+    padding-top: 3.125rem;
     display: grid;
-    gap: 20px 20px;
-    padding-left: 20px;
-    padding-right: 20px;
+    gap: 1.25rem 1.25rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
     width: 100%;
     grid-template-columns: repeat(4, 1fr);
     grid-template-areas: 
@@ -304,13 +314,13 @@ sont utilisées dans tout le site web. */
     ;
 }
 .container4 {
-   padding-top: 50px;
+   padding-top: 3.125rem;
     display: grid;
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
     columns: 4;
     justify-content: space-between;
-    gap: 20px 20px;
+    gap: 1.25rem 1.25rem;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-areas: 
     "mainTitle mainTitle mainTitle mainTitle"
@@ -326,7 +336,7 @@ sont utilisées dans tout le site web. */
 .div-bg-red {
     align-items: center;
     align-content: center;
-    padding: 30px;
+    padding: 1.875rem;
     background-color: var(--brand-color);
     height: 5em;
 }
@@ -360,22 +370,22 @@ a {
     font-size: var(--links-size-mobile);
     font-weight: var(--links-weight);
 }
-@media (min-width: 768px) {
+@media (min-width: 48em) {
     .imgC3 {
     background-image: url('../images/n_TR4_o22WBG1o.jpg');
     grid-area: imgC3;
-    height: 500px;
+    height: 31.25rem;
     }
     .text-button{
         font-size: var(--button-text-size-tablet);
     }
     .container {
-        padding-top: 50px;
-        padding-left: 20px;
-        padding-right: 20px;
+        padding-top: 3.125rem;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
         display: grid;
         grid-template-rows: 8em 10em 8em 8em;
-        gap: 20px 20px;
+        gap: 1.25rem 1.25rem;
         grid-template-columns: repeat(8, 1fr);
         grid-template-areas: 
         "mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle"
@@ -390,10 +400,10 @@ a {
         background-position: bottom;
     }
     .container2 {
-        padding-top: 50px;
+        padding-top: 3.125rem;
         display: grid;
         justify-content: space-between;
-        gap: 20px 20px;
+        gap: 1.25rem 1.25rem;
         grid-template-columns: repeat(8, 1fr);
         grid-template-areas: 
         "mainTitle mainTitle mainTitle mainTitle . . . ."
@@ -409,12 +419,12 @@ a {
     }
     .container3 {
         white-space: none;
-        padding-top: 50px;
+        padding-top: 3.125rem;
         display: grid;
-        padding-left: 20px;
-        padding-right: 20px;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
         justify-content: space-between;
-        gap: 20px 20px;
+        gap: 1.25rem 1.25rem;
         grid-template-columns: repeat(8, 1fr);
         grid-template-areas: 
         "mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle . ."
@@ -423,12 +433,12 @@ a {
         ;
     }
     .container4 {
-        padding-top: 50px;
+        padding-top: 3.125rem;
         display: grid;
-        padding-left: 20px;
-        padding-right: 20px;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
         justify-content: space-between;
-        gap: 20px 20px;
+        gap: 1.25rem 1.25rem;
         grid-template-columns: repeat(8, minmax(0, 1fr));
         grid-template-areas: 
         "mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle"
@@ -444,21 +454,21 @@ a {
         font-size: var(--subtitle-size-mobile);
     }
 }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
     .main-bigActualiteImage
     {
         width: 100%;
     }
     .carousel-contenu h2 {
-        margin-bottom: 15px;
+        margin-bottom: 0.9375rem;
         line-height: 2.25rem;
         /*changer le size des texts pour mieux fit le tout dans le design.*/
         font-size: var(--subtitle-size-tablet);
     }
     .carousel-contenu{
-        padding-top: 20px;
-        padding-right: 20px;
-        padding-left: 20px;
+        padding-top: 1.25rem;
+        padding-right: 1.25rem;
+        padding-left: 1.25rem;
         overflow-wrap: anywhere;
     }
     .carousel-contenu p {
@@ -470,15 +480,15 @@ a {
     .imgC3 {
     background-image: url('../images/n_TR4_o22WBG1o.jpg');
     grid-area: imgC3;
-    height: 550px;
+    height: 34.375rem;
     }
     .text-button{
         font-size: var(--button-text-size-desktop);
     }
     .container {
-        padding-top: 50px;
-        padding-left: 20px;
-        padding-right: 20px;
+        padding-top: 3.125rem;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
         display: grid;
         grid-template-rows: 9em 9em 9em 12em;
         grid-template-columns: repeat(12, 1fr);
@@ -495,11 +505,11 @@ a {
         background-position: bottom;
     }
     .container2 {
-    padding-top: 50px;
+    padding-top: 3.125rem;
         display: grid;
         columns: 12;
         justify-content: space-between;
-        gap: 20px 20px;
+        gap: 1.25rem 1.25rem;
         grid-template-columns: repeat(12, minmax(0, 1fr));
         grid-template-areas: 
         ". mainTitle mainTitle mainTitle . . . . . . . ."
@@ -514,13 +524,13 @@ a {
         ;
     }
     .container3 {
-        padding-top: 50px;
+        padding-top: 3.125rem;
         display: grid;
-        padding-left: 20px;
-        padding-right: 20px;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
         columns: 12;
         justify-content: space-between;
-        gap: 20px 20px;
+        gap: 1.25rem 1.25rem;
         grid-template-columns: repeat(12, minmax(0, 1fr));
         grid-template-areas: 
         ". mainTitle mainTitle mainTitle mainTitle mainTitle . . . . . ."
@@ -532,13 +542,13 @@ a {
         ;
     }
     .container4 {
-        padding-top: 50px;
+        padding-top: 3.125rem;
         display: grid;
-        padding-left: 20px;
-        padding-right: 20px;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
         columns: 12;
         justify-content: space-between;
-        gap: 20px 20px;
+        gap: 1.25rem 1.25rem;
         grid-template-columns: repeat(12, minmax(0, 1fr));
         grid-template-areas: 
         ". mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle mainTitle . . . ."
@@ -551,3 +561,71 @@ a {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     }
+
+
+/* ========================================
+   DATE DE PUBLICATION
+======================================== */
+
+.carousel-contenu .carousel-date {
+    font-size: 0.875rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+}
+
+/* ========================================
+   LIEN VERS L'ACTUALITÉ
+======================================== */
+
+.carousel-lien {
+    display: inline-block;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    color: var(--brand-color);
+    font-weight: bold;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-color);
+    text-decoration-thickness: 0.1875rem;
+}
+
+/* ========================================
+   ESPACEMENT MOBILE ET TABLETTE
+======================================== */
+
+@media (max-width: 63.9375em) {
+    .carousel-contenu {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+}
+
+/* ========================================
+   IMAGE RESPONSIVE - QUI SOMMES-NOUS
+======================================== */
+.site-main > .container {
+    box-sizing: border-box;
+    height: auto;
+    background-image: none;
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+}
+
+.site-main > .container > .image-accueil {
+    display: none;
+}
+
+@media (min-width: 48em) {
+    .site-main > .container > .image-accueil {
+        display: block;
+        grid-column: 1 / -1;
+        grid-row: 5;
+        width: calc(100% + 2.5rem);
+        max-width: none;
+        min-width: 0;
+        height: auto;
+        margin-inline: -1.25rem;
+        object-fit: contain;
+    }
+}
