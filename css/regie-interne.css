@@ -48,6 +48,8 @@ html {
 /* Couleurs globales - Les variables de couleurs suivantes
 sont utilisées dans tout le site web. */
 
+
+/* commentaire (pour pouvoir commit) */
 .main-title-regie {
     grid-area: mainTitleRegie;
     margin: 0;
