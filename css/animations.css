@@ -1,0 +1,22 @@
+/* État initial */
+.apparition-scroll {
+    opacity: 0;
+    transform: translateY(3.125rem);
+    transition: opacity 0.8s ease,
+                transform 0.8s ease;
+}
+
+/* État visible */
+.apparition-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Accessibilité */
+@media (prefers-reduced-motion: reduce) {
+    .apparition-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
