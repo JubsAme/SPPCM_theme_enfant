@@ -150,7 +150,7 @@ if (('convention-collective')) {
 }
 add_action('wp_enqueue_scripts', 'underscores_child_assets');
 // CSS de la page Infolettre
-if (is_page('infolettre-accueil')) {
+if (('infolettre-accueil')) {
 
     wp_enqueue_style(
         'underscores-child-infolettre-accueil',
