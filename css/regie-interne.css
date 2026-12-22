@@ -54,7 +54,6 @@ sont utilisées dans tout le site web. */
     padding: 0;
     color: var(--text-color);
 }
-/* meow (commentaire sinon je peux pas push) */
 .main-title-finances {
     grid-area: mainTitleFinances;
     margin: 0;
